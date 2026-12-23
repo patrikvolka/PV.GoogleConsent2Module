@@ -1,0 +1,394 @@
+/* PV.GoogleConsent2Module – banner, modální okno a plovoucí tlačítko souhlasu s cookies. */
+
+.consent-banner {
+    position: fixed;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 99999;
+    padding: 15px 20px;
+}
+
+.consent-banner-bottom {
+    bottom: 0;
+}
+
+.consent-banner-top {
+    top: 0;
+}
+
+.consent-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.consent-text {
+    flex: 1;
+    min-width: 250px;
+    margin: 0;
+}
+
+    .consent-text p {
+        margin: 0;
+        line-height: 1.4;
+        font-size: 14px;
+    }
+
+.consent-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.consent-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    min-width: auto;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Přijetí i odmítnutí musí být stejně výrazné (EDPB, ÚOOÚ), proto mají stejný styl. */
+.consent-btn-accept,
+.consent-btn-reject {
+    background: #1f2937;
+    color: white;
+}
+
+    .consent-btn-accept:hover,
+    .consent-btn-reject:hover {
+        background: #374151;
+    }
+
+/* .consent-text a: i odkazy vložené přímo v textu lišty (HTML z nastavení, bez třídy) – jinak by převzaly
+   barvu odkazů tématu (např. #71ba70 na bílé = 2,34:1, Lighthouse color-contrast). Barva textu + podtržení. */
+.consent-policy-link,
+.consent-text a {
+    color: inherit;
+    text-decoration: underline;
+    white-space: nowrap;
+}
+
+.consent-policy {
+    margin: 20px 0 0 0;
+    font-size: 14px;
+}
+
+/* #0056b3 místo #007bff: modrá #007bff na bílé měla jen 3,97:1, #0056b3 má 7:1 (WCAG AA pro 14px text) */
+.consent-btn-settings {
+    background: transparent;
+    color: #0056b3;
+    border: 1px solid #0056b3;
+}
+
+    .consent-btn-settings:hover {
+        background: #0056b3;
+        color: white;
+    }
+
+.consent-btn-cancel {
+    background: #6c757d;
+    color: white;
+}
+
+    .consent-btn-cancel:hover {
+        background: #5a6268;
+    }
+
+/* Modal Styles */
+#consent-modal.consent-modal {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: rgba(0,0,0,0.5) !important;
+    z-index: 999999 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 20px;
+}
+
+    #consent-modal.consent-modal .consent-modal-content {
+        background: #fff !important;
+        border-radius: 8px;
+        max-width: 720px;
+        width: 100%;
+        max-height: 80vh;
+        overflow-y: auto;
+        position: relative;
+        z-index: 1000000;
+    }
+
+.consent-modal-header {
+    padding: 20px;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+    .consent-modal-header h3 {
+        margin: 0;
+        font-size: 20px;
+        color: #333;
+    }
+
+.consent-modal-body {
+    padding: 20px;
+}
+
+.consent-modal-footer {
+    padding: 20px;
+    border-top: 1px solid #ddd;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.consent-category {
+    margin-bottom: 30px;
+}
+
+    .consent-category:last-child {
+        margin-bottom: 0;
+    }
+
+    .consent-category h4 {
+        margin: 0 0 10px 0;
+        font-size: 16px;
+        color: #333;
+    }
+
+    .consent-category p {
+        margin: 0 0 15px 0;
+        color: #666;
+        font-size: 14px;
+    }
+
+.consent-toggle {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+    .consent-toggle input[type="checkbox"] {
+        margin: 0 10px 0 0;
+        cursor: pointer;
+    }
+
+    .consent-toggle label {
+        margin: 0;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+.consent-modal .close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    line-height: 1;
+}
+
+    .consent-modal .close:hover {
+        background: #f8f9fa;
+        border-radius: 4px;
+    }
+
+/* Floating Button Styles */
+.consent-floating-btn {
+    position: fixed;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #fff;
+    color: #333;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    cursor: pointer;
+    z-index: 99998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+    .consent-floating-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+.consent-floating-bottom-left {
+    bottom: 20px;
+    left: 20px;
+}
+
+.consent-floating-bottom-right {
+    bottom: 20px;
+    right: 20px;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .consent-banner {
+        padding: 15px;
+    }
+
+    .consent-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .consent-text {
+        margin: 0;
+        width: 100%;
+    }
+
+    .consent-actions {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .consent-btn {
+        flex: 1;
+        min-width: 80px;
+        max-width: none;
+    }
+
+    #consent-modal.consent-modal {
+        padding: 10px;
+    }
+
+    .consent-modal-footer {
+        justify-content: stretch;
+    }
+
+        .consent-modal-footer .consent-btn {
+            flex: 1;
+        }
+}
+
+@media (max-width: 480px) {
+    .consent-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .consent-btn {
+        width: 100%;
+        max-width: none;
+    }
+}
+
+/* Viditelný fokus pro ovládání klávesnicí */
+.consent-btn:focus-visible,
+.consent-floating-btn:focus-visible,
+.consent-modal .close:focus-visible,
+.consent-policy-link:focus-visible,
+.consent-toggle input:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+/* Správce, informace o odvolání a stav souhlasu (ID, platnost) */
+.consent-controller,
+.consent-withdraw-info,
+.consent-status {
+    margin: 0 0 15px 0;
+    font-size: 13px;
+    color: #444;
+}
+
+.consent-status {
+    margin: 20px 0 0 0;
+    padding: 10px 12px;
+    background: #f3f4f6;
+    border-radius: 4px;
+}
+
+    .consent-status code {
+        font-size: 12px;
+        color: #111;
+        word-break: break-all;
+    }
+
+/* Seznam cookies kategorie (název, kdo ji nastavuje, účel, expirace) */
+.consent-cookies {
+    margin: 0 0 12px 0;
+    font-size: 13px;
+}
+
+    .consent-cookies summary {
+        cursor: pointer;
+        color: #0056b3;
+        text-decoration: underline;
+    }
+
+        .consent-cookies summary:focus-visible {
+            outline: 2px solid #2563eb;
+            outline-offset: 2px;
+        }
+
+.consent-cookies-scroll {
+    overflow-x: auto;
+    margin-top: 8px;
+}
+
+.consent-cookies table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    color: #333;
+}
+
+.consent-cookies th,
+.consent-cookies td {
+    text-align: left;
+    vertical-align: top;
+    padding: 4px 6px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.consent-cookies th {
+    font-weight: 600;
+    background: #f9fafb;
+}
+
+.consent-cookies code {
+    white-space: nowrap;
+}
+
+/* Seznam služeb v kategorii */
+.consent-category .consent-services {
+    margin: -5px 0 12px 0;
+    font-size: 13px;
+    color: #555;
+}

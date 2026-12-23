@@ -1,0 +1,866 @@
+# Czech translations for PV.GoogleConsent2Module
+# Kopie tohoto souboru se načítá z PV.MyWeb/Localization/cs/PV.GoogleConsent2Module.cs.po – po změně ji aktualizujte.
+msgid ""
+msgstr ""
+"Plural-Forms: nplurals=4; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 3;\n"
+"Project-Id-Version: PV.GoogleConsent2Module 3.0.1\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: Czech\n"
+"Language: cs\n"
+"PO-Revision-Date: 2026-11-20 12:00\n"
+
+# === Admin menu ===
+
+msgctxt "PV.GoogleConsent2Module.AdminMenu"
+msgid "Settings"
+msgstr "Nastavení"
+
+msgctxt "PV.GoogleConsent2Module.AdminMenu"
+msgid "Integrations"
+msgstr "Integrace"
+
+msgctxt "PV.GoogleConsent2Module.AdminMenu"
+msgid "Google Consent Mode v2"
+msgstr "Google Consent Mode v2"
+
+# === Administrace – notifikace ===
+
+msgctxt "PV.GoogleConsent2Module.Controllers.AdminController"
+msgid "{0} service(s) were not saved because they were incomplete (missing name, ID or code, or invalid category)."
+msgstr "Počet neuložených služeb: {0}. Byly neúplné (chybí název, ID nebo kód, případně neplatná kategorie)."
+
+msgctxt "PV.GoogleConsent2Module.Controllers.AdminController"
+msgid "The privacy policy link was not saved: enter an http(s)://… address or a path starting with \"/\"."
+msgstr "Odkaz na zásady nebyl uložen: zadejte adresu http(s)://… nebo cestu začínající „/“."
+
+msgctxt "PV.GoogleConsent2Module.Controllers.AdminController"
+msgid "Google Consent Mode settings have been saved."
+msgstr "Nastavení Google Consent Mode bylo uloženo."
+
+msgctxt "PV.GoogleConsent2Module.Controllers.AdminController"
+msgid "The settings could not be saved. See the log for details."
+msgstr "Nastavení se nepodařilo uložit. Podrobnosti jsou v logu."
+
+# === Administrace – formulář nastavení ===
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Service type"
+msgstr "Typ služby"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Custom script"
+msgstr "Vlastní skript"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Name shown to visitors"
+msgstr "Název zobrazený návštěvníkům"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Default name for presets"
+msgstr "U předvoleb výchozí název"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Consent category"
+msgstr "Kategorie souhlasu"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Analytics"
+msgstr "Analytika"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Advertising"
+msgstr "Reklama"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Personalization"
+msgstr "Personalizace"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Project ID / SEM ID"
+msgstr "Project ID / SEM ID"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Code (HTML/JavaScript)"
+msgstr "Kód (HTML/JavaScript)"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Paste the code exactly as provided by the service, including the script tags. It runs only after consent with the selected category."
+msgstr "Vložte kód přesně tak, jak ho služba poskytuje, včetně značek script. Spustí se až po souhlasu se zvolenou kategorií."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Cookies to delete when consent is withdrawn"
+msgstr "Cookies ke smazání po odvolání souhlasu"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Comma separated, a name may end with *. Leave empty for the preset's default cookies."
+msgstr "Oddělené čárkou, název smí končit *. U předvoleb nechte prázdné pro výchozí cookies."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Enabled"
+msgstr "Zapnuto"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Remove"
+msgstr "Odebrat"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Enabled Consent Mode"
+msgstr "Povolit Consent Mode"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Activate Google Consent Mode v2"
+msgstr "Aktivovat Google Consent Mode v2"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Show floating cookie settings button"
+msgstr "Zobrazit plovoucí tlačítko nastavení cookies"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Lets visitors open the cookie settings at any time to change or withdraw their consent."
+msgstr "Umožní návštěvníkům kdykoli otevřít nastavení cookies a změnit nebo odvolat souhlas."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Floating button position"
+msgstr "Pozice plovoucího tlačítka"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Bottom left"
+msgstr "Vlevo dole"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Bottom right"
+msgstr "Vpravo dole"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Google Tag ID"
+msgstr "Google Tag ID"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Automatically detected"
+msgstr "Automaticky detekováno"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Using ContainerID from OrchardCore.Google.TagManager. To override, enter your own ID below."
+msgstr "Používá se ContainerID z OrchardCore.Google.TagManager. Chcete-li přepsat, zadejte své vlastní ID níže."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "G-XXXXXXXXXX, AW-XXXXXXXXX or GTM-XXXXXXX"
+msgstr "G-XXXXXXXXXX, AW-XXXXXXXXX nebo GTM-XXXXXXX"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Optional - if not filled in, the automatically detected ID from Google Tag Manager will be used"
+msgstr "Volitelné - pokud není vyplněno, bude použito automaticky detekované ID z Google Tag Manageru"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Your Google Analytics or Google Ads account ID"
+msgstr "ID vašeho účtu Google Analytics nebo Google Ads"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Update timeout (ms)"
+msgstr "Časový limit aktualizace (ms)"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Value of wait_for_update in the default consent state. The module loads Google tags only after consent (basic Consent Mode), so the value only matters for other tags that are already on the page."
+msgstr "Hodnota wait_for_update ve výchozím stavu souhlasu. Modul načítá Google tagy až po souhlasu (základní Consent Mode), hodnota se proto uplatní jen u jiných tagů, které už na stránce jsou."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Default consent settings"
+msgstr "Výchozí nastavení souhlasu"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Analytics and advertising storage are denied until the visitor explicitly gives consent. Google tags are not loaded before then."
+msgstr "Analytické a reklamní úložiště je zakázané, dokud návštěvník výslovně neudělí souhlas. Do té doby se Google tagy nenačítají."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "This is the basic Consent Mode: without consent, Google receives no data (not even cookieless pings)."
+msgstr "Jde o základní (basic) Consent Mode: bez souhlasu Google nedostává žádná data (ani pingy bez cookies)."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Privacy policy URL"
+msgstr "Odkaz na zásady ochrany osobních údajů"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Fill in only if the banner text does not already contain the link (e.g. when the default text is used), otherwise the link will be shown twice. The link is also shown in the detailed cookie settings. Use https://… or a path starting with /."
+msgstr "Vyplňte, jen pokud text banneru odkaz neobsahuje (např. při výchozím textu), jinak se odkaz zobrazí dvakrát. Odkaz se zobrazí také v podrobném nastavení cookies. Zadejte https://… nebo cestu začínající /."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Consent policy version"
+msgstr "Verze zásad souhlasu"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Change this value after changing the cookie policy or the categories. Previously given consents will stop applying and visitors will be asked again."
+msgstr "Hodnotu změňte po úpravě zásad cookies nebo kategorií. Dříve udělené souhlasy přestanou platit a návštěvníci budou požádáni znovu."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Effective version (includes the list of services, so adding or removing a service asks visitors again automatically):"
+msgstr "Platná verze (zahrnuje i seznam služeb, takže po přidání nebo odebrání služby se návštěvníci automaticky zeptají znovu):"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Other tracking tools (Meta Pixel)"
+msgstr "Další sledovací nástroje (Meta Pixel)"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Control OrchardCore tracking features by advertising consent"
+msgstr "Řídit sledovací funkce OrchardCore reklamním souhlasem"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "OrchardCore features that respect the tracking consent (e.g. Meta Pixel from OrchardCore.Facebook) are inserted only after the visitor grants advertising consent. This can also affect other modules that check the tracking consent. After consent is granted, the page reloads so that the pixel loads immediately."
+msgstr "Funkce OrchardCore, které respektují souhlas se sledováním (např. Meta Pixel z OrchardCore.Facebook), se vloží až po udělení reklamního souhlasu. Může to ovlivnit i další moduly, které souhlas se sledováním kontrolují. Po udělení souhlasu se stránka znovu načte, aby se pixel načetl hned."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "The Meta Pixel feature is enabled, but it is not controlled by consent. It loads for every visitor without consent. Enable the option above or disable the Meta Pixel feature."
+msgstr "Funkce Meta Pixel je zapnutá, ale souhlas ji neřídí. Načítá se každému návštěvníkovi bez souhlasu. Zapněte volbu výše, nebo funkci Meta Pixel vypněte."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Alternative: Meta Pixel via Google Tag Manager"
+msgstr "Alternativa: Meta Pixel přes Google Tag Manager"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Leave the Meta Pixel feature disabled and add the pixel as a tag to your GTM container. In the tag's Consent Settings require ad_storage (and ad_user_data). GTM also loads with analytics consent only, so without this requirement the pixel would run without advertising consent."
+msgstr "Funkci Meta Pixel nechte vypnutou a pixel přidejte jako tag do svého GTM kontejneru. V nastavení souhlasu tagu (Consent Settings) vyžadujte ad_storage (a ad_user_data). GTM se načte i při souhlasu jen s analytikou, bez tohoto požadavku by se pixel spustil bez reklamního souhlasu."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "In both cases, the _fbp and _fbc cookies are deleted when advertising consent is withdrawn."
+msgstr "V obou případech se po odvolání reklamního souhlasu smažou cookies _fbp a _fbc."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Third-party services (Microsoft Clarity, Seznam Sklik, other scripts)"
+msgstr "Služby třetích stran (Microsoft Clarity, Seznam Sklik, další skripty)"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "The module loads these services only after the visitor consents to their category, lists them by name in the cookie settings, and deletes their cookies when consent is withdrawn. Do not insert their code into the theme or Google Tag Manager as well, otherwise it would run without consent."
+msgstr "Modul tyto služby načte až po souhlasu návštěvníka s jejich kategorií, uvede je jménem v nastavení cookies a po odvolání souhlasu smaže jejich cookies. Jejich kód nevkládejte zároveň do tématu ani do Google Tag Manageru, jinak by se spustil bez souhlasu."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Microsoft Clarity: analytics category; consent is passed via the Clarity Consent API (consentv2)."
+msgstr "Microsoft Clarity: kategorie analytika; souhlas se předává přes Clarity Consent API (consentv2)."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Seznam Sklik: uses Seznam Event Measurement (SEM), advertising category; consent is passed via SEM('updateConsent') before PageView. Enter the SEM ID from Sklik → Account settings."
+msgstr "Seznam Sklik: používá Seznam Event Measurement (SEM), kategorie reklama; souhlas se předává přes SEM('updateConsent') před PageView. Zadejte SEM ID ze Skliku → Nastavení účtu."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Conversions (e.g. Sklik Purchase) on specific pages: wrap the code in the theme template in"
+msgstr "Konverze (např. Sklik Purchase) na konkrétních stránkách: kód v šabloně tématu obalte do"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "It runs only with consent and after the service has loaded."
+msgstr "Spustí se jen se souhlasem a až po načtení služby."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Add service"
+msgstr "Přidat službu"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Banner Settings"
+msgstr "Nastavení banneru"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Banner text"
+msgstr "Text banneru"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Text that will be displayed to users in the consent banner"
+msgstr "Text, který bude zobrazen uživatelům v banneru pro souhlas s cookies"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Leave the texts empty to use the localized default texts."
+msgstr "Ponechte texty prázdné, pokud chcete použít výchozí lokalizované texty."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Accept Button Text"
+msgstr "Text tlačítka pro přijetí"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Reject Button Text"
+msgstr "Text tlačítka pro odmítnutí"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Settings Button Text"
+msgstr "Text tlačítka pro nastavení"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Only visible when \"Show detailed settings\" is enabled"
+msgstr "Viditelné pouze, když je povoleno \"Zobrazit podrobné nastavení\""
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Banner Position"
+msgstr "Pozice banneru"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Lower part"
+msgstr "Dolní část"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Upper part"
+msgstr "Horní část"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Where the banner will be displayed on the page"
+msgstr "Kde bude banner zobrazen na stránce"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Show detailed settings"
+msgstr "Zobrazit podrobné nastavení"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Allows users to granularly set individual consent types"
+msgstr "Umožňuje uživatelům podrobně nastavit jednotlivé typy souhlasu"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Google Tag Manager detected"
+msgstr "Google Tag Manager detekován"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "While Consent Mode is enabled, the container from OrchardCore.Google.TagManager is not inserted and only the Google Tag ID entered below is loaded (after consent). If you want to use the container, leave the field empty."
+msgstr "Dokud je Consent Mode zapnutý, kontejner z OrchardCore.Google.TagManager se nevkládá a načte se jen Google Tag ID zadané níže (po souhlasu). Pokud chcete používat kontejner, nechte pole prázdné."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Save Settings"
+msgstr "Uložit nastavení"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "The system automatically detected the OrchardCore.Google.TagManager settings with ContainerID:"
+msgstr "Systém automaticky detekoval nastavení OrchardCore.Google.TagManager s ContainerID:"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Consent protection:"
+msgstr "Ochrana souhlasu:"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "This module loads the container only after the visitor grants analytics or advertising consent. While Consent Mode is enabled, the automatic insertion by OrchardCore.Google is blocked."
+msgstr "Tento modul načte kontejner až poté, co návštěvník udělí analytický nebo reklamní souhlas. Dokud je Consent Mode zapnutý, automatické vkládání z OrchardCore.Google je zablokované."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Using custom Google Tag ID"
+msgstr "Používá se vlastní Google Tag ID"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Currently using:"
+msgstr "Aktuálně používáno:"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Consent Mode will work directly with Google Analytics/Google Ads."
+msgstr "Consent Mode bude fungovat přímo s Google Analytics/Google Ads."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Google Tag ID is not set"
+msgstr "Google Tag ID není nastaveno"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Without a set ID, the consent banner will be displayed, but Google will not receive consent information."
+msgstr "Bez nastaveného ID bude zobrazen banner pro souhlas, ale Google nebude přijímat informace o souhlasu."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Implementation"
+msgstr "Implementace"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "The module inserts the consent scripts and the banner into every front-end page automatically. No changes to the theme are needed."
+msgstr "Modul automaticky vkládá consent skripty a banner do všech stránek webu. Úpravy tématu nejsou potřeba."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Scripts are registered as head scripts, the theme layout must contain"
+msgstr "Skripty se registrují jako head skripty, layout tématu musí obsahovat"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "and"
+msgstr "a"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "The banner is added to the Content zone, which every layout renders via RenderBodyAsync()."
+msgstr "Banner se vkládá do zóny Content, kterou každý layout vykresluje přes RenderBodyAsync()."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Do not call the ConsentBanner view component from the theme layout, otherwise the banner will be rendered twice."
+msgstr "Nevolejte ViewComponent ConsentBanner z layoutu tématu, jinak se banner vykreslí dvakrát."
+
+# === Banner a modální okno na webu ===
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "This website uses cookies to improve user experience."
+msgstr "Tento web používá cookies pro zlepšení uživatelského zážitku."
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Accept all"
+msgstr "Přijmout vše"
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Reject all"
+msgstr "Odmítnout vše"
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Settings"
+msgstr "Nastavení"
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Cookie Settings"
+msgstr "Nastavení cookies"
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Essential Cookies"
+msgstr "Nezbytné cookies"
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "These cookies are necessary for the basic functionality of the website and cannot be disabled."
+msgstr "Tyto cookies jsou nutné pro základní funkčnost webu a nelze je vypnout."
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Functionality"
+msgstr "Funkčnost"
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Security"
+msgstr "Bezpečnost"
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Analytics Cookies"
+msgstr "Analytické cookies"
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Help us understand how visitors use the website."
+msgstr "Pomáhají nám pochopit, jak návštěvníci používají web."
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Analytics"
+msgstr "Analytika"
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Advertising Cookies"
+msgstr "Reklamní cookies"
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Used to display relevant advertisements."
+msgstr "Používají se pro zobrazování relevantních reklam."
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Ad Storage"
+msgstr "Ukládání reklam"
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Ad User Data"
+msgstr "Uživatelská data pro reklamy"
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Ad Personalization"
+msgstr "Personalizace reklam"
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Personalization Cookies"
+msgstr "Personalizační cookies"
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Store preferences for content personalization."
+msgstr "Ukládají předvolby pro personalizaci obsahu."
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Personalization"
+msgstr "Personalizace"
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Save Settings"
+msgstr "Uložit nastavení"
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Privacy policy"
+msgstr "Zásady ochrany osobních údajů"
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Services:"
+msgstr "Služby:"
+
+# === Platnost souhlasu, evidence a seznam cookies (2026-12) ===
+
+msgctxt "PV.GoogleConsent2Module.Controllers.AdminController"
+msgid "{0} cookie(s) in the list are missing the provider, purpose or expiry. Visitors must receive complete information."
+msgstr "Počet cookies v seznamu bez správce, účelu nebo expirace: {0}. Návštěvníci musí dostat úplné informace."
+
+msgctxt "PV.GoogleConsent2Module.Controllers.AdminController"
+msgid "Fill in the controller identification so that visitors know who processes their data."
+msgstr "Vyplňte identifikaci správce, aby návštěvníci věděli, kdo jejich údaje zpracovává."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Consent validity and records"
+msgstr "Platnost souhlasu a evidence"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Validity of given consent (months)"
+msgstr "Platnost uděleného souhlasu (měsíce)"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "The Czech DPA (ÚOOÚ) considers 12 months a reasonable validity. After it expires the banner is shown again."
+msgstr "ÚOOÚ považuje za přiměřenou platnost 12 měsíců. Po jejím uplynutí se lišta zobrazí znovu."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Validity of rejection (months)"
+msgstr "Platnost odmítnutí (měsíce)"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "After the visitor rejects all optional cookies, the banner is not shown again for at least 6 months, unless the consent policy version or the list of services changes, or the visitor deletes cookies."
+msgstr "Když návštěvník odmítne všechny volitelné cookies, lišta se mu nejméně 6 měsíců znovu nezobrazí. Výjimkou je změna verze zásad nebo seznamu služeb a smazání cookies v prohlížeči."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Keep records of consents in the database"
+msgstr "Evidovat souhlasy v databázi"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Each choice is stored with its time, policy version, categories and services, so you can prove when and to what purposes consent was given. Records contain no IP address, only a random consent ID that the visitor sees in the cookie settings."
+msgstr "Každá volba se uloží s časem, verzí zásad, kategoriemi a službami, takže můžete doložit, kdy a k jakým účelům byl souhlas udělen. Záznamy neobsahují IP adresu, jen náhodné ID souhlasu, které návštěvník vidí v nastavení cookies."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Keep records for (months)"
+msgstr "Uchovávat záznamy (měsíce)"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Older records are deleted automatically every night."
+msgstr "Starší záznamy se každou noc automaticky smažou."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Consent records"
+msgstr "Evidence souhlasů"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Information for visitors"
+msgstr "Informace pro návštěvníky"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Controller (website operator)"
+msgstr "Správce (provozovatel webu)"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "e.g. Jan Novák, Company ID 12345678, Street 1, City, info@example.com"
+msgstr "např. Jan Novák, IČO 12345678, Ulice 1, Město, info@example.cz"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Shown in the cookie settings. Identify yourself as the controller: name, company ID, address and contact."
+msgstr "Zobrazí se v nastavení cookies. Uveďte se jako správce: jméno nebo název, IČO, adresu a kontakt."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "List of cookies"
+msgstr "Seznam cookies"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Visitors see this list in the cookie settings, grouped by category: name, who sets the cookie (you or a third party), purpose and expiry. The suggestion is based on the enabled services; check it against the real cookies on the website (browser developer tools → Application → Cookies) and the providers' documentation."
+msgstr "Návštěvníci tento seznam vidí v nastavení cookies, rozdělený podle kategorií: název, kdo cookie nastavuje (vy nebo třetí strana), účel a expiraci. Návrh vychází ze zapnutých služeb. Porovnejte ho se skutečnými cookies na webu (nástroje pro vývojáře v prohlížeči → Aplikace → Soubory cookie) a s dokumentací poskytovatelů."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Cookies of enabled services are missing from the list:"
+msgstr "V seznamu chybí cookies zapnutých služeb:"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Cookie name"
+msgstr "Název cookie"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Controller / third party"
+msgstr "Správce / třetí strana"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Category"
+msgstr "Kategorie"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Essential"
+msgstr "Nezbytné"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Purpose"
+msgstr "Účel"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Expiry"
+msgstr "Expirace"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Add cookie"
+msgstr "Přidat cookie"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Add suggested cookies"
+msgstr "Doplnit navržené cookies"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Adds only cookies that are not in the list yet. Save the settings afterwards."
+msgstr "Přidá jen cookies, které v seznamu ještě nejsou. Potom nastavení uložte."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Records"
+msgid "Consent records"
+msgstr "Evidence souhlasů"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Records"
+msgid "Back to settings"
+msgstr "Zpět na nastavení"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Records"
+msgid "Each record proves when, to which policy version and to which categories and services the visitor gave or refused consent. The visitor finds the consent ID in the cookie settings on the website (\"Your consent ID\")."
+msgstr "Každý záznam dokládá, kdy, ke které verzi zásad a ke kterým kategoriím a službám návštěvník souhlas udělil nebo odmítl. ID souhlasu návštěvník najde v nastavení cookies na webu („ID vašeho souhlasu“)."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Records"
+msgid "Keeping records is turned off in the settings. New choices are only written to the application log."
+msgstr "Evidence souhlasů je v nastavení vypnutá. Nové volby se zapisují jen do logu aplikace."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Records"
+msgid "Consent ID"
+msgstr "ID souhlasu"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Records"
+msgid "From"
+msgstr "Od"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Records"
+msgid "To"
+msgstr "Do"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Records"
+msgid "Search"
+msgstr "Hledat"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Records"
+msgid "Export CSV"
+msgstr "Export CSV"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Records"
+msgid "Records found: {0}"
+msgstr "Nalezeno záznamů: {0}"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Records"
+msgid "Times are shown in the server's local time; the export contains UTC."
+msgstr "Časy jsou v místním čase serveru, export obsahuje UTC."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Records"
+msgid "Time"
+msgstr "Čas"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Records"
+msgid "Action"
+msgstr "Akce"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Records"
+msgid "Version"
+msgstr "Verze"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Records"
+msgid "Analytics"
+msgstr "Analytika"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Records"
+msgid "Advertising"
+msgstr "Reklama"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Records"
+msgid "Ad User Data"
+msgstr "Data pro reklamu"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Records"
+msgid "Ad Personalization"
+msgstr "Personalizace reklam"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Records"
+msgid "Personalization"
+msgstr "Personalizace"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Records"
+msgid "Valid until"
+msgstr "Platí do"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Records"
+msgid "Services"
+msgstr "Služby"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Records"
+msgid "Pages"
+msgstr "Stránky"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Records"
+msgid "No records found."
+msgstr "Žádné záznamy nenalezeny."
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Cookies used"
+msgstr "Použité cookies"
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Cookie"
+msgstr "Cookie"
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Set by"
+msgstr "Kdo ji nastavuje"
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Purpose"
+msgstr "Účel"
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Expiry"
+msgstr "Expirace"
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Controller:"
+msgstr "Správce:"
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "You can change or withdraw your consent at any time via the \"Cookie settings\" link at the bottom of the page. Withdrawal is as easy as giving consent."
+msgstr "Souhlas můžete kdykoli změnit nebo odvolat odkazem „Nastavení cookies“ v patičce stránky. Odvolání je stejně snadné jako udělení souhlasu."
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Your consent ID:"
+msgstr "ID vašeho souhlasu:"
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "Choice made on:"
+msgstr "Volba provedena:"
+
+msgctxt "PV.GoogleConsent2Module.Services.ConsentLocalizationService"
+msgid "valid until:"
+msgstr "platí do:"
+
+msgctxt "PV.GoogleConsent2Module.Services.CookieCatalog"
+msgid "Website operator"
+msgstr "Provozovatel webu"
+
+msgctxt "PV.GoogleConsent2Module.Services.CookieCatalog"
+msgid "Stores your cookie choice, its date and the consent ID so that we do not ask again and can prove the consent."
+msgstr "Uchovává vaši volbu cookies, její datum a ID souhlasu, abychom se nemuseli ptát znovu a mohli souhlas doložit."
+
+msgctxt "PV.GoogleConsent2Module.Services.CookieCatalog"
+msgid "{0} months, after rejection {1} months"
+msgstr "{0} měs., při odmítnutí {1} měs."
+
+msgctxt "PV.GoogleConsent2Module.Services.CookieCatalog"
+msgid "Protects forms on the website against forged requests (CSRF)."
+msgstr "Chrání formuláře na webu před podvrženými požadavky (CSRF)."
+
+msgctxt "PV.GoogleConsent2Module.Services.CookieCatalog"
+msgid "Session"
+msgstr "Do zavření prohlížeče"
+
+msgctxt "PV.GoogleConsent2Module.Services.CookieCatalog"
+msgid "Keeps a logged-in user signed in (only after logging in)."
+msgstr "Udržuje přihlášení uživatele (jen po přihlášení)."
+
+msgctxt "PV.GoogleConsent2Module.Services.CookieCatalog"
+msgid "Distinguishes visitors for Google Analytics traffic statistics."
+msgstr "Rozlišuje návštěvníky pro statistiky návštěvnosti Google Analytics."
+
+msgctxt "PV.GoogleConsent2Module.Services.CookieCatalog"
+msgid "Keeps the session state for Google Analytics."
+msgstr "Uchovává stav návštěvy pro Google Analytics."
+
+msgctxt "PV.GoogleConsent2Module.Services.CookieCatalog"
+msgid "2 years"
+msgstr "2 roky"
+
+msgctxt "PV.GoogleConsent2Module.Services.CookieCatalog"
+msgid "Stores information about an ad click for Google Ads conversion measurement."
+msgstr "Uchovává informaci o kliknutí na reklamu pro měření konverzí Google Ads."
+
+msgctxt "PV.GoogleConsent2Module.Services.CookieCatalog"
+msgid "90 days"
+msgstr "90 dní"
+
+msgctxt "PV.GoogleConsent2Module.Services.CookieCatalog"
+msgid "Identifies the browser for ad delivery and conversion measurement on Facebook and Instagram."
+msgstr "Identifikuje prohlížeč pro zobrazování reklam a měření konverzí na Facebooku a Instagramu."
+
+msgctxt "PV.GoogleConsent2Module.Services.CookieCatalog"
+msgid "Stores the last click on a Facebook or Instagram ad."
+msgstr "Uchovává poslední kliknutí na reklamu na Facebooku nebo Instagramu."
+
+msgctxt "PV.GoogleConsent2Module.Services.CookieCatalog"
+msgid "Stores the Microsoft Clarity user ID and preferences."
+msgstr "Uchovává ID uživatele a nastavení Microsoft Clarity."
+
+msgctxt "PV.GoogleConsent2Module.Services.CookieCatalog"
+msgid "1 year"
+msgstr "1 rok"
+
+msgctxt "PV.GoogleConsent2Module.Services.CookieCatalog"
+msgid "Connects page views into one Microsoft Clarity session recording."
+msgstr "Spojuje zobrazené stránky do jednoho záznamu návštěvy Microsoft Clarity."
+
+msgctxt "PV.GoogleConsent2Module.Services.CookieCatalog"
+msgid "1 day"
+msgstr "1 den"
+
+msgctxt "PV.GoogleConsent2Module.Services.CookieCatalog"
+msgid "Identifies the visit for Sklik ad conversion measurement."
+msgstr "Identifikuje návštěvu pro měření konverzí reklam Sklik."
+
+msgctxt "PV.GoogleConsent2Module.Services.CookieCatalog"
+msgid "Identifies the browser for Sklik ad conversion measurement."
+msgstr "Identifikuje prohlížeč pro měření konverzí reklam Sklik."
+
+# Záložky nastavení
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "General"
+msgstr "Obecné"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Banner"
+msgstr "Lišta"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Services and scripts"
+msgstr "Služby a skripty"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Cookie list and controller"
+msgstr "Seznam cookies a správce"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Validity and records"
+msgstr "Platnost a evidence"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Consent validity"
+msgstr "Platnost souhlasu"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "This tab needs your attention"
+msgstr "Na této záložce je potřeba něco doplnit nebo opravit"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Saves the settings from all tabs."
+msgstr "Uloží nastavení ze všech záložek."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Enter the Google Tag ID in the field below, or set the container ID in OrchardCore.Google.TagManager or the tracking ID in OrchardCore.Google.Analytics. The module takes it over and loads it only after consent."
+msgstr "Zadejte Google Tag ID do pole níže, nebo nastavte ID kontejneru v OrchardCore.Google.TagManager či měřicí ID v OrchardCore.Google.Analytics. Modul ho převezme a načte až po souhlasu."
+
+# Jazykové verze textů lišty (záložka Jazyky)
+msgctxt "PV.GoogleConsent2Module.Controllers.AdminController"
+msgid "{0} privacy policy link(s) in the language versions were not saved: enter an http(s)://… address or a path starting with \"/\"."
+msgstr "Neuloženo odkazů na zásady v jazykových verzích: {0}. Zadejte adresu http(s)://… nebo cestu začínající „/“."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Languages"
+msgstr "Jazyky"
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "The texts on the Banner and Cookie list tabs apply to the default language of the website. Here you can enter the texts for its other languages. An empty banner or button text shows the module's default text in that language. An empty link or controller is taken from the main settings. Cookie details added with Add suggested cookies and not changed are shown in the page language automatically; translate only the details you entered or changed yourself."
+msgstr "Texty na záložkách Lišta a Seznam cookies a správce platí pro výchozí jazyk webu. Tady zadáte texty pro jeho další jazyky. Při prázdném textu lišty nebo tlačítka se zobrazí výchozí text modulu v daném jazyce. Prázdný odkaz a správce se převezmou z hlavního nastavení. Údaje cookies doplněné tlačítkem Doplnit navržené cookies a neupravené se zobrazí v jazyce stránky samy; překládat stačí údaje, které jste zadali nebo upravili."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "The website has only one language. Other languages are added in Settings → Localization (Cultures)."
+msgstr "Web má jen jeden jazyk. Další jazyky se přidávají v Nastavení → Lokalizace (Kultury)."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "Link to the privacy policy in this language, e.g. /en/privacy-policy."
+msgstr "Odkaz na zásady ochrany osobních údajů v tomto jazyce, např. /en/privacy-policy."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "The grey text shows the value from the main list. An empty field uses it, unless it is an unchanged suggested detail, which is shown in the page language automatically. Cookies added on the Cookie list tab appear here after saving."
+msgstr "Šedý text ukazuje hodnotu z hlavního seznamu. Prázdné pole ji použije, kromě neupraveného navrženého údaje, který se zobrazí v jazyce stránky sám. Cookies přidané na záložce Seznam cookies a správce se tu objeví po uložení."
+
+msgctxt "PV.GoogleConsent2Module.Views.Admin.Index"
+msgid "These texts apply to the default language of the website. Texts for other languages are on the Languages tab."
+msgstr "Tyto texty platí pro výchozí jazyk webu. Texty pro další jazyky jsou na záložce Jazyky."

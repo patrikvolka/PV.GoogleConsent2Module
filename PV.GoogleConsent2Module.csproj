@@ -1,0 +1,46 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+		<AssemblyName>PV.GoogleConsent2Module</AssemblyName>
+		<Product>PV.GoogleConsent2Module</Product>
+		<Version>3.0.1</Version>
+		<AssemblyVersion>3.0.1.0</AssemblyVersion>
+		<FileVersion>3.0.1.0</FileVersion>
+		<InformationalVersion>3.0.1</InformationalVersion>
+
+		<!-- Volitelně můžete přidat i další metadata -->
+		<Company>Patrik Volka</Company>
+		<Authors>Patrik Volka</Authors>
+		<Copyright>Copyright © 2023 - 2026 Patrik Volka</Copyright>
+		<Description>OrchardCore modul, který umožňuje webovým stránkám sladit chování jejich analytických a reklamních nástrojů s úrovní souhlasu, kterou návštěvník udělil v cookies liště.</Description>
+
+		<!-- Metadata pro GitHub / NuGet -->
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<PackageTags>orchardcore;orchard-core;cms;cookie-consent;consent-mode;gdpr;module</PackageTags>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- Soubory repozitáře – nepatří mezi assety modulu
+		     (OrchardCore.Module.Targets bere jako asset každý EmbeddedResource **\*) -->
+		<EmbeddedResource Remove="*.md;LICENSE;.gitignore;.gitattributes;Localization\.placeholder" />
+		<None Include="*.md;LICENSE" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="OrchardCore.ContentManagement" Version="3.0.1" />
+		<PackageReference Include="OrchardCore.DisplayManagement" Version="3.0.1" />
+		<PackageReference Include="OrchardCore.Localization" Version="3.0.1" />
+		<PackageReference Include="OrchardCore.Module.Targets" Version="3.0.1" />
+		<PackageReference Include="OrchardCore.Resources" Version="3.0.1" />
+		<PackageReference Include="OrchardCore.Settings" Version="3.0.1" />
+	</ItemGroup>
+
+</Project>

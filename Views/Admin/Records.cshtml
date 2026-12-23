@@ -1,0 +1,117 @@
+﻿@model IReadOnlyList<PV.GoogleConsent2Module.Models.ConsentRecord>
+@{
+    ViewData["Title"] = T["Consent records"].Value;
+    var consentId = ViewData["ConsentId"] as string;
+    var from = ViewData["From"] as string;
+    var to = ViewData["To"] as string;
+    var currentPage = (int)ViewData["Page"]!;
+    var total = (int)ViewData["Total"]!;
+    var pageSize = (int)ViewData["PageSize"]!;
+    var recordConsents = (bool)ViewData["RecordConsents"]!;
+    var pages = Math.Max(1, (int)Math.Ceiling(total / (double)pageSize));
+
+    string Yes(bool value) => value ? "✔" : "–";
+    string Local(DateTime utc) => DateTime.SpecifyKind(utc, DateTimeKind.Utc).ToLocalTime().ToString("d. M. yyyy HH:mm:ss");
+}
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h3 class="card-title mb-0">@ViewData["Title"]</h3>
+        <a asp-action="Index" class="btn btn-secondary btn-sm"><i class="fas fa-arrow-left"></i> @T["Back to settings"]</a>
+    </div>
+    <div class="card-body">
+        <p class="text-muted">
+            @T["Each record proves when, to which policy version and to which categories and services the visitor gave or refused consent. The visitor finds the consent ID in the cookie settings on the website (\"Your consent ID\")."]
+        </p>
+
+        @if (!recordConsents)
+        {
+            <div class="alert alert-warning">@T["Keeping records is turned off in the settings. New choices are only written to the application log."]</div>
+        }
+
+        <form method="get" asp-action="Records" class="row g-2 align-items-end mb-3">
+            <div class="col-md-4">
+                <label for="consentId" class="form-label">@T["Consent ID"]</label>
+                <input name="consentId" id="consentId" class="form-control font-monospace" value="@consentId" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" />
+            </div>
+            <div class="col-md-2">
+                <label for="from" class="form-label">@T["From"]</label>
+                <input name="from" id="from" type="date" class="form-control" value="@from" />
+            </div>
+            <div class="col-md-2">
+                <label for="to" class="form-label">@T["To"]</label>
+                <input name="to" id="to" type="date" class="form-control" value="@to" />
+            </div>
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i> @T["Search"]</button>
+                <a asp-action="ExportRecords" asp-route-consentId="@consentId" asp-route-from="@from" asp-route-to="@to" class="btn btn-outline-secondary">
+                    <i class="fas fa-file-csv"></i> @T["Export CSV"]
+                </a>
+            </div>
+        </form>
+
+        <p class="text-muted small">@T["Records found: {0}", total]. @T["Times are shown in the server's local time; the export contains UTC."]</p>
+
+        @if (Model.Count > 0)
+        {
+            <div class="table-responsive">
+                <table class="table table-sm table-striped align-middle">
+                    <thead>
+                        <tr>
+                            <th>@T["Time"]</th>
+                            <th>@T["Consent ID"]</th>
+                            <th>@T["Action"]</th>
+                            <th>@T["Version"]</th>
+                            <th title="analytics_storage">@T["Analytics"]</th>
+                            <th title="ad_storage">@T["Advertising"]</th>
+                            <th title="ad_user_data">@T["Ad User Data"]</th>
+                            <th title="ad_personalization">@T["Ad Personalization"]</th>
+                            <th title="personalization_storage">@T["Personalization"]</th>
+                            <th>@T["Valid until"]</th>
+                            <th>@T["Services"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var r in Model)
+                        {
+                            <tr>
+                                <td class="text-nowrap">@Local(r.CreatedUtc)</td>
+                                <td class="font-monospace small"><a asp-action="Records" asp-route-consentId="@r.ConsentId">@r.ConsentId</a></td>
+                                <td>@r.Action</td>
+                                <td><code>@r.ConsentVersion</code></td>
+                                <td class="text-center">@Yes(r.AnalyticsStorage)</td>
+                                <td class="text-center">@Yes(r.AdStorage)</td>
+                                <td class="text-center">@Yes(r.AdUserData)</td>
+                                <td class="text-center">@Yes(r.AdPersonalization)</td>
+                                <td class="text-center">@Yes(r.PersonalizationStorage)</td>
+                                <td class="text-nowrap">@Local(r.ExpiresUtc)</td>
+                                <td class="small">@string.Join(", ", r.Services)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            @if (pages > 1)
+            {
+                <nav aria-label="@T["Pages"]">
+                    <ul class="pagination pagination-sm">
+                        @if (currentPage > 1)
+                        {
+                            <li class="page-item"><a class="page-link" asp-action="Records" asp-route-consentId="@consentId" asp-route-from="@from" asp-route-to="@to" asp-route-page="@(currentPage - 1)">&laquo;</a></li>
+                        }
+                        <li class="page-item disabled"><span class="page-link">@currentPage / @pages</span></li>
+                        @if (currentPage < pages)
+                        {
+                            <li class="page-item"><a class="page-link" asp-action="Records" asp-route-consentId="@consentId" asp-route-from="@from" asp-route-to="@to" asp-route-page="@(currentPage + 1)">&raquo;</a></li>
+                        }
+                    </ul>
+                </nav>
+            }
+        }
+        else
+        {
+            <div class="alert alert-info">@T["No records found."]</div>
+        }
+    </div>
+</div>

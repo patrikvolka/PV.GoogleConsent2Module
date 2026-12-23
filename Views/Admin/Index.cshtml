@@ -1,0 +1,743 @@
+﻿@model PV.GoogleConsent2Module.Models.ConsentSettings
+@using PV.GoogleConsent2Module.Services
+@inject IConsentService ConsentService
+@{
+    ViewData["Title"] = "Google Consent Mode v2 - Nastavení";
+    var effectiveTagId = await ConsentService.GetEffectiveGoogleTagIdAsync();
+    var isGTMEnabled = await ConsentService.IsGoogleTagManagerEnabledAsync();
+    var isUsingGTM = isGTMEnabled && string.IsNullOrEmpty(Model.GoogleTagId);
+    var isMetaPixelEnabled = ViewData["MetaPixelEnabled"] as bool? ?? false;
+    var effectiveRevision = await ConsentService.GetEffectiveConsentRevisionAsync();
+    var serviceIndex = 0;
+    var cookieIndex = 0;
+    var cookieSuggestions = ViewData["CookieSuggestions"] as IReadOnlyList<PV.GoogleConsent2Module.Models.CookieDeclaration> ?? [];
+    var missingCookies = ViewData["MissingCookies"] as IReadOnlyList<string> ?? [];
+    var translationCultures = ViewData["TranslationCultures"] as List<string> ?? [];
+
+    // Upozornění na záložkách: administrátor hned vidí, kde je potřeba něco doplnit.
+    var warnGeneral = string.IsNullOrEmpty(effectiveTagId);
+    var warnServices = isMetaPixelEnabled && !Model.ProvideTrackingConsent;
+    var warnCookies = missingCookies.Count > 0 || string.IsNullOrWhiteSpace(Model.ControllerInfo);
+
+    // Tlačítko jedné záložky; id = id panelu bez předpony "consent-tab-".
+    async Task TabButton(string id, string icon, string title, bool active, bool warning)
+    {
+        <li class="nav-item" role="presentation">
+            <button type="button" class="nav-link @(active ? "active" : "")" id="consent-tab-@(id)-button" role="tab"
+                    data-consent-tab="@id" aria-controls="consent-tab-@id" aria-selected="@(active ? "true" : "false")">
+                <i class="fas @icon"></i> @title
+                @if (warning)
+                {
+                    <i class="fas fa-exclamation-triangle text-warning ms-1" title="@T["This tab needs your attention"]"></i>
+                }
+            </button>
+        </li>
+    }
+
+    // Jeden řádek seznamu cookies; key = index pro model binding (CookieDeclarations.Index).
+    async Task CookieRow(string key, PV.GoogleConsent2Module.Models.CookieDeclaration c)
+    {
+        var prefix = $"CookieDeclarations[{key}]";
+        <tr class="consent-cookie-row">
+            <td>
+                <input type="hidden" name="CookieDeclarations.Index" value="@key" />
+                <input name="@(prefix).Name" class="form-control form-control-sm font-monospace js-cookie-name" maxlength="100" value="@c.Name" aria-label="@T["Cookie name"]" />
+            </td>
+            <td><input name="@(prefix).Provider" class="form-control form-control-sm" maxlength="200" value="@c.Provider" aria-label="@T["Controller / third party"]" /></td>
+            <td>
+                <select name="@(prefix).Category" class="form-select form-select-sm" aria-label="@T["Category"]">
+                    <!option value="essential" selected="@(c.Category == "essential")">@T["Essential"]</!option>
+                    <!option value="analytics" selected="@(c.Category == "analytics")">@T["Analytics"]</!option>
+                    <!option value="advertising" selected="@(c.Category == "advertising")">@T["Advertising"]</!option>
+                    <!option value="personalization" selected="@(c.Category == "personalization")">@T["Personalization"]</!option>
+                </select>
+            </td>
+            <td><textarea name="@(prefix).Purpose" class="form-control form-control-sm" rows="2" maxlength="500" aria-label="@T["Purpose"]">@c.Purpose</textarea></td>
+            <td><input name="@(prefix).Expiry" class="form-control form-control-sm" maxlength="100" value="@c.Expiry" aria-label="@T["Expiry"]" /></td>
+            <td class="text-end"><button type="button" class="btn btn-outline-danger btn-sm js-remove-cookie" aria-label="@T["Remove"]">&times;</button></td>
+        </tr>
+    }
+
+    // Jeden řádek služby třetí strany; key = index pro model binding (ThirdPartyServices.Index).
+    async Task ServiceRow(string key, PV.GoogleConsent2Module.Models.ThirdPartyService s)
+    {
+        var prefix = $"ThirdPartyServices[{key}]";
+        var isCustom = s.Type == PV.GoogleConsent2Module.Models.ThirdPartyService.TypeCustom;
+        <div class="card mb-3 consent-service-row" data-service-type="@s.Type">
+            <div class="card-body">
+                <input type="hidden" name="ThirdPartyServices.Index" value="@key" />
+                <div class="row">
+                    <div class="col-md-3 form-group">
+                        <label class="form-label">@T["Service type"]</label>
+                        <select name="@(prefix).Type" class="form-control js-service-type">
+                            <!option value="clarity" selected="@(s.Type == "clarity")">Microsoft Clarity</!option>
+                            <!option value="sklik" selected="@(s.Type == "sklik")">Seznam Sklik (SEM)</!option>
+                            <!option value="custom" selected="@isCustom">@T["Custom script"]</!option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 form-group">
+                        <label class="form-label">@T["Name shown to visitors"]</label>
+                        <input name="@(prefix).Name" class="form-control" maxlength="100" value="@s.Name" placeholder="@T["Default name for presets"]" />
+                    </div>
+                    <div class="col-md-3 form-group js-service-category">
+                        <label class="form-label">@T["Consent category"]</label>
+                        <select name="@(prefix).Category" class="form-control">
+                            <!option value="analytics" selected="@(s.Category == "analytics")">@T["Analytics"]</!option>
+                            <!option value="advertising" selected="@(s.Category == "advertising")">@T["Advertising"]</!option>
+                            <!option value="personalization" selected="@(s.Category == "personalization")">@T["Personalization"]</!option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 form-group js-service-provider-id">
+                        <label class="form-label">@T["Project ID / SEM ID"]</label>
+                        <input name="@(prefix).ProviderId" class="form-control" maxlength="64" value="@s.ProviderId" />
+                    </div>
+                </div>
+                <div class="form-group js-service-code">
+                    <label class="form-label">@T["Code (HTML/JavaScript)"]</label>
+                    <textarea name="@(prefix).Code" class="form-control font-monospace" rows="5">@s.Code</textarea>
+                    <small class="form-text text-muted">@T["Paste the code exactly as provided by the service, including the script tags. It runs only after consent with the selected category."]</small>
+                </div>
+                <div class="row align-items-end">
+                    <div class="col-md-6 form-group">
+                        <label class="form-label">@T["Cookies to delete when consent is withdrawn"]</label>
+                        <input name="@(prefix).Cookies" class="form-control" value="@s.Cookies" placeholder="_clck, _clsk" />
+                        <small class="form-text text-muted">@T["Comma separated, a name may end with *. Leave empty for the preset's default cookies."]</small>
+                    </div>
+                    <div class="col-md-4 form-group">
+                        <div class="form-check">
+                            <input name="@(prefix).Enabled" id="@(prefix)_Enabled" class="form-check-input" type="checkbox" value="true" @(s.Enabled ? "checked" : "")>
+                            <input name="@(prefix).Enabled" type="hidden" value="false">
+                            <label class="form-check-label" for="@(prefix)_Enabled">@T["Enabled"]</label>
+                        </div>
+                    </div>
+                    <div class="col-md-2 form-group text-end">
+                        <button type="button" class="btn btn-outline-danger btn-sm js-remove-service">@T["Remove"]</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">@ViewData["Title"]</h3>
+            </div>
+            <div class="card-body">
+                <form asp-action="Index" method="post" id="consent-settings-form">
+                    @Html.AntiForgeryToken()
+
+                    <ul class="nav nav-tabs gap-2 mb-3" role="tablist" id="consent-tabs">
+                        @{
+                            await TabButton("general", "fa-cog", T["General"].Value, true, warnGeneral);
+                            await TabButton("banner", "fa-window-maximize", T["Banner"].Value, false, false);
+                            await TabButton("services", "fa-plug", T["Services and scripts"].Value, false, warnServices);
+                            await TabButton("cookies", "fa-cookie-bite", T["Cookie list and controller"].Value, false, warnCookies);
+                            if (translationCultures.Count > 0)
+                            {
+                                await TabButton("languages", "fa-language", T["Languages"].Value, false, false);
+                            }
+                            await TabButton("records", "fa-history", T["Validity and records"].Value, false, false);
+                        }
+                    </ul>
+
+                    <div class="tab-content">
+                        @* ===== Obecné ===== *@
+                        <div class="tab-pane active" id="consent-tab-general" role="tabpanel" aria-labelledby="consent-tab-general-button">
+                            @if (isUsingGTM)
+                            {
+                                <div class="alert alert-success">
+                                    <h5><i class="fas fa-check-circle"></i> @T["Google Tag Manager detected"]</h5>
+                                    <p>
+                                        @T["The system automatically detected the OrchardCore.Google.TagManager settings with ContainerID:"]
+                                        <code>@effectiveTagId</code>
+                                    </p>
+                                    <p class="mb-0">
+                                        <strong>@T["Consent protection:"]</strong> @T["This module loads the container only after the visitor grants analytics or advertising consent. While Consent Mode is enabled, the automatic insertion by OrchardCore.Google is blocked."]
+                                    </p>
+                                </div>
+                            }
+                            else if (!string.IsNullOrEmpty(effectiveTagId))
+                            {
+                                <div class="alert alert-info">
+                                    <h5><i class="fas fa-info-circle"></i> @T["Using custom Google Tag ID"]</h5>
+                                    <p class="mb-0">
+                                        @T["Currently using:"] <code>@effectiveTagId</code><br>
+                                        <small>@T["Consent Mode will work directly with Google Analytics/Google Ads."]</small>
+                                    </p>
+                                </div>
+                                @if (isGTMEnabled)
+                                {
+                                    <div class="alert alert-warning">
+                                        <h6><i class="fas fa-exclamation-triangle"></i> @T["Google Tag Manager detected"]</h6>
+                                        <p class="mb-0">
+                                            <small>@T["While Consent Mode is enabled, the container from OrchardCore.Google.TagManager is not inserted and only the Google Tag ID entered below is loaded (after consent). If you want to use the container, leave the field empty."]</small>
+                                        </p>
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <div class="alert alert-warning">
+                                    <h5><i class="fas fa-exclamation-triangle"></i> @T["Google Tag ID is not set"]</h5>
+                                    <p class="mb-2">
+                                        @T["Enter the Google Tag ID in the field below, or set the container ID in OrchardCore.Google.TagManager or the tracking ID in OrchardCore.Google.Analytics. The module takes it over and loads it only after consent."]
+                                    </p>
+                                    <p class="mb-0">
+                                        <small class="text-muted">@T["Without a set ID, the consent banner will be displayed, but Google will not receive consent information."]</small>
+                                    </p>
+                                </div>
+                            }
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="EnableConsentMode" class="form-label">@T["Enabled Consent Mode"]</label>
+                                        <div class="form-check">
+                                            <input name="EnableConsentMode" id="EnableConsentMode" class="form-check-input" type="checkbox" value="true" @(Model.EnableConsentMode ? "checked" : "")>
+                                            <input name="EnableConsentMode" type="hidden" value="false">
+                                            <label class="form-check-label" for="EnableConsentMode">
+                                                @T["Activate Google Consent Mode v2"]
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="GoogleTagId" class="form-label">@T["Google Tag ID"]</label>
+                                        <input name="GoogleTagId" id="GoogleTagId" class="form-control" placeholder="@T["G-XXXXXXXXXX, AW-XXXXXXXXX or GTM-XXXXXXX"]" value="@Model.GoogleTagId">
+                                        <small class="form-text text-muted">
+                                            @if (isGTMEnabled)
+                                            {
+                                                <text>@T["Optional - if not filled in, the automatically detected ID from Google Tag Manager will be used"]</text>
+                                            }
+                                            else
+                                            {
+                                                <text>@T["Your Google Analytics or Google Ads account ID"]</text>
+                                            }
+                                        </small>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="WaitForUpdateTimeout" class="form-label">@T["Update timeout (ms)"]</label>
+                                        <input name="WaitForUpdateTimeout" id="WaitForUpdateTimeout" class="form-control" type="number" min="100" max="2000" value="@Model.WaitForUpdateTimeout">
+                                        <small class="form-text text-muted">@T["Value of wait_for_update in the default consent state. The module loads Google tags only after consent (basic Consent Mode), so the value only matters for other tags that are already on the page."]</small>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <h5>@T["Default consent settings"]</h5>
+                                    <p class="text-muted mb-3">
+                                        @T["Analytics and advertising storage are denied until the visitor explicitly gives consent. Google tags are not loaded before then."]
+                                    </p>
+                                    <p class="text-muted mb-3">
+                                        @T["This is the basic Consent Mode: without consent, Google receives no data (not even cookieless pings)."]
+                                    </p>
+
+                                    <div class="form-group">
+                                        <label for="ConsentRevision" class="form-label">@T["Consent policy version"]</label>
+                                        <input name="ConsentRevision" id="ConsentRevision" class="form-control" maxlength="32" value="@Model.ConsentRevision">
+                                        <small class="form-text text-muted">@T["Change this value after changing the cookie policy or the categories. Previously given consents will stop applying and visitors will be asked again."]</small>
+                                        <small class="form-text text-muted d-block">
+                                            @T["Effective version (includes the list of services, so adding or removing a service asks visitors again automatically):"] <code>@effectiveRevision</code>
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <details class="mt-3">
+                                <summary class="text-muted"><i class="fas fa-code"></i> @T["Implementation"]</summary>
+                                <div class="mt-2">
+                                    <p>@T["The module inserts the consent scripts and the banner into every front-end page automatically. No changes to the theme are needed."]</p>
+                                    <ul class="mb-2">
+                                        <li>@T["Scripts are registered as head scripts, the theme layout must contain"] <code>&lt;resources type="HeadScript" /&gt;</code>, <code>&lt;resources type="Stylesheet" /&gt;</code> @T["and"] <code>&lt;resources type="FootScript" /&gt;</code>.</li>
+                                        <li>@T["The banner is added to the Content zone, which every layout renders via RenderBodyAsync()."]</li>
+                                    </ul>
+                                    <small class="text-muted">@T["Do not call the ConsentBanner view component from the theme layout, otherwise the banner will be rendered twice."]</small>
+                                </div>
+                            </details>
+                        </div>
+
+                        @* ===== Lišta ===== *@
+                        <div class="tab-pane" id="consent-tab-banner" role="tabpanel" aria-labelledby="consent-tab-banner-button">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="BannerText" class="form-label">@T["Banner text"]</label>
+                                        <textarea name="BannerText" id="BannerText" class="form-control" rows="3">@Model.BannerText</textarea>
+                                        <small class="form-text text-muted">@T["Text that will be displayed to users in the consent banner"]. @T["Leave the texts empty to use the localized default texts."]</small>
+                                        @if (translationCultures.Count > 0)
+                                        {
+                                            <small class="form-text text-muted d-block">@T["These texts apply to the default language of the website. Texts for other languages are on the Languages tab."]</small>
+                                        }
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="AcceptButtonText" class="form-label">@T["Accept Button Text"]</label>
+                                        <input name="AcceptButtonText" id="AcceptButtonText" class="form-control" value="@Model.AcceptButtonText">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="RejectButtonText" class="form-label">@T["Reject Button Text"]</label>
+                                        <input name="RejectButtonText" id="RejectButtonText" class="form-control" value="@Model.RejectButtonText">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="SettingsButtonText" class="form-label">@T["Settings Button Text"]</label>
+                                        <input name="SettingsButtonText" id="SettingsButtonText" class="form-control" value="@Model.SettingsButtonText">
+                                        <small class="form-text text-muted">@T["Only visible when \"Show detailed settings\" is enabled"]</small>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="PrivacyPolicyUrl" class="form-label">@T["Privacy policy URL"]</label>
+                                        <input name="PrivacyPolicyUrl" id="PrivacyPolicyUrl" class="form-control" value="@Model.PrivacyPolicyUrl" placeholder="/zasady-ochrany-osobnich-udaju">
+                                        <small class="form-text text-muted">@T["Fill in only if the banner text does not already contain the link (e.g. when the default text is used), otherwise the link will be shown twice. The link is also shown in the detailed cookie settings. Use https://… or a path starting with /."]</small>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="BannerPosition" class="form-label">@T["Banner Position"]</label>
+                                        <select asp-for="BannerPosition" class="form-control">
+                                            <option value="bottom">@T["Lower part"]</option>
+                                            <option value="top">@T["Upper part"]</option>
+                                        </select>
+                                        <small class="form-text text-muted">@T["Where the banner will be displayed on the page"]</small>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <div class="form-check">
+                                            <input name="ShowDetailsModal" id="ShowDetailsModal" class="form-check-input" type="checkbox" value="true" @(Model.ShowDetailsModal ? "checked" : "")>
+                                            <input name="ShowDetailsModal" type="hidden" value="false">
+                                            <label class="form-check-label" for="ShowDetailsModal">
+                                                @T["Show detailed settings"]
+                                            </label>
+                                        </div>
+                                        <small class="form-text text-muted">@T["Allows users to granularly set individual consent types"]</small>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <div class="form-check">
+                                            <input name="ShowFloatingButton" id="ShowFloatingButton" class="form-check-input" type="checkbox" value="true" @(Model.ShowFloatingButton ? "checked" : "")>
+                                            <input name="ShowFloatingButton" type="hidden" value="false">
+                                            <label class="form-check-label" for="ShowFloatingButton">
+                                                @T["Show floating cookie settings button"]
+                                            </label>
+                                        </div>
+                                        <small class="form-text text-muted">@T["Lets visitors open the cookie settings at any time to change or withdraw their consent."]</small>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="FloatingButtonPosition" class="form-label">@T["Floating button position"]</label>
+                                        <select asp-for="FloatingButtonPosition" class="form-control">
+                                            <option value="bottom-left">@T["Bottom left"]</option>
+                                            <option value="bottom-right">@T["Bottom right"]</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        @* ===== Služby a skripty ===== *@
+                        <div class="tab-pane" id="consent-tab-services" role="tabpanel" aria-labelledby="consent-tab-services-button">
+                            <h5>@T["Third-party services (Microsoft Clarity, Seznam Sklik, other scripts)"]</h5>
+                            <p class="text-muted">
+                                @T["The module loads these services only after the visitor consents to their category, lists them by name in the cookie settings, and deletes their cookies when consent is withdrawn. Do not insert their code into the theme or Google Tag Manager as well, otherwise it would run without consent."]
+                            </p>
+                            <ul class="text-muted small">
+                                <li>@T["Microsoft Clarity: analytics category; consent is passed via the Clarity Consent API (consentv2)."]</li>
+                                <li>@T["Seznam Sklik: uses Seznam Event Measurement (SEM), advertising category; consent is passed via SEM('updateConsent') before PageView. Enter the SEM ID from Sklik → Account settings."]</li>
+                                <li>@T["Conversions (e.g. Sklik Purchase) on specific pages: wrap the code in the theme template in"] <code>&lt;template data-consent-category="advertising"&gt;…&lt;/template&gt;</code>. @T["It runs only with consent and after the service has loaded."]</li>
+                            </ul>
+
+                            <div id="consent-services">
+                                @foreach (var service in Model.ThirdPartyServices ?? [])
+                                {
+                                    await ServiceRow((serviceIndex++).ToString(), service);
+                                }
+                            </div>
+                            <template id="consent-service-template">
+                                @{ await ServiceRow("__key__", new PV.GoogleConsent2Module.Models.ThirdPartyService { Type = "clarity" }); }
+                            </template>
+                            <button type="button" class="btn btn-outline-primary btn-sm mb-3" id="consent-add-service">
+                                <i class="fas fa-plus"></i> @T["Add service"]
+                            </button>
+
+                            <h5 class="mt-4">@T["Other tracking tools (Meta Pixel)"]</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <div class="form-check">
+                                            <input name="ProvideTrackingConsent" id="ProvideTrackingConsent" class="form-check-input" type="checkbox" value="true" @(Model.ProvideTrackingConsent ? "checked" : "")>
+                                            <input name="ProvideTrackingConsent" type="hidden" value="false">
+                                            <label class="form-check-label" for="ProvideTrackingConsent">
+                                                @T["Control OrchardCore tracking features by advertising consent"]
+                                            </label>
+                                        </div>
+                                        <small class="form-text text-muted">
+                                            @T["OrchardCore features that respect the tracking consent (e.g. Meta Pixel from OrchardCore.Facebook) are inserted only after the visitor grants advertising consent. This can also affect other modules that check the tracking consent. After consent is granted, the page reloads so that the pixel loads immediately."]
+                                        </small>
+                                    </div>
+                                    @if (warnServices)
+                                    {
+                                        <div class="alert alert-danger">
+                                            <i class="fas fa-exclamation-triangle"></i>
+                                            @T["The Meta Pixel feature is enabled, but it is not controlled by consent. It loads for every visitor without consent. Enable the option above or disable the Meta Pixel feature."]
+                                        </div>
+                                    }
+                                </div>
+                                <div class="col-md-6">
+                                    <p class="text-muted mb-1"><strong>@T["Alternative: Meta Pixel via Google Tag Manager"]</strong></p>
+                                    <p class="text-muted">
+                                        @T["Leave the Meta Pixel feature disabled and add the pixel as a tag to your GTM container. In the tag's Consent Settings require ad_storage (and ad_user_data). GTM also loads with analytics consent only, so without this requirement the pixel would run without advertising consent."]
+                                    </p>
+                                    <p class="text-muted mb-0">
+                                        @T["In both cases, the _fbp and _fbc cookies are deleted when advertising consent is withdrawn."]
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        @* ===== Seznam cookies a správce ===== *@
+                        <div class="tab-pane" id="consent-tab-cookies" role="tabpanel" aria-labelledby="consent-tab-cookies-button">
+                            <div class="form-group">
+                                <label for="ControllerInfo" class="form-label">@T["Controller (website operator)"]</label>
+                                <textarea name="ControllerInfo" id="ControllerInfo" class="form-control" rows="2" maxlength="500" placeholder="@T["e.g. Jan Novák, Company ID 12345678, Street 1, City, info@example.com"]">@Model.ControllerInfo</textarea>
+                                <small class="form-text text-muted">@T["Shown in the cookie settings. Identify yourself as the controller: name, company ID, address and contact."]</small>
+                            </div>
+
+                            <label class="form-label mt-2">@T["List of cookies"]</label>
+                            <p class="text-muted small mb-2">@T["Visitors see this list in the cookie settings, grouped by category: name, who sets the cookie (you or a third party), purpose and expiry. The suggestion is based on the enabled services; check it against the real cookies on the website (browser developer tools → Application → Cookies) and the providers' documentation."]</p>
+                            @if (missingCookies.Count > 0)
+                            {
+                                <div class="alert alert-warning py-2">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    @T["Cookies of enabled services are missing from the list:"] <code>@string.Join(", ", missingCookies)</code>
+                                </div>
+                            }
+                            <div class="table-responsive">
+                                <table class="table table-sm align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th style="width:14%">@T["Cookie name"]</th>
+                                            <th style="width:18%">@T["Controller / third party"]</th>
+                                            <th style="width:14%">@T["Category"]</th>
+                                            <th>@T["Purpose"]</th>
+                                            <th style="width:12%">@T["Expiry"]</th>
+                                            <th style="width:1%"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="consent-cookies">
+                                        @foreach (var cookie in Model.CookieDeclarations ?? [])
+                                        {
+                                            await CookieRow((cookieIndex++).ToString(), cookie);
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                            <template id="consent-cookie-template">
+                                @{ await CookieRow("__key__", new PV.GoogleConsent2Module.Models.CookieDeclaration()); }
+                            </template>
+                            <script type="application/json" id="consent-cookie-suggestions">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(cookieSuggestions, new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web)))</script>
+                            <div class="mb-3">
+                                <button type="button" class="btn btn-outline-primary btn-sm" id="consent-add-cookie"><i class="fas fa-plus"></i> @T["Add cookie"]</button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm" id="consent-suggest-cookies"><i class="fas fa-magic"></i> @T["Add suggested cookies"]</button>
+                                <small class="text-muted ms-2">@T["Adds only cookies that are not in the list yet. Save the settings afterwards."]</small>
+                            </div>
+                        </div>
+
+                        @* ===== Jazyky (texty pro další jazyky webu) ===== *@
+                        <div class="tab-pane" id="consent-tab-languages" role="tabpanel" aria-labelledby="consent-tab-languages-button">
+                            <p class="text-muted">@T["The texts on the Banner and Cookie list tabs apply to the default language of the website. Here you can enter the texts for its other languages. An empty banner or button text shows the module's default text in that language. An empty link or controller is taken from the main settings. Cookie details added with Add suggested cookies and not changed are shown in the page language automatically; translate only the details you entered or changed yourself."]</p>
+                            @if (translationCultures.Count == 0)
+                            {
+                                <div class="alert alert-info">@T["The website has only one language. Other languages are added in Settings → Localization (Cultures)."]</div>
+                            }
+                            @for (var i = 0; i < translationCultures.Count; i++)
+                            {
+                                var culture = translationCultures[i];
+                                var tr = PV.GoogleConsent2Module.Services.ConsentTextLocalizer.Find(Model.Translations, culture)
+                                    ?? new PV.GoogleConsent2Module.Models.ConsentTextTranslation();
+                                var p = $"Translations[{i}]";
+                                var cultureName = System.Globalization.CultureInfo.GetCultureInfo(culture).DisplayName;
+                                <fieldset class="card mb-4">
+                                    <div class="card-body">
+                                        <legend class="h5">@cultureName <code>@culture</code></legend>
+                                        <input type="hidden" name="@(p).Culture" value="@culture" />
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="@(p)_BannerText" class="form-label">@T["Banner text"]</label>
+                                                    <textarea name="@(p).BannerText" id="@(p)_BannerText" class="form-control" rows="3">@tr.BannerText</textarea>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="@(p)_Accept" class="form-label">@T["Accept Button Text"]</label>
+                                                    <input name="@(p).AcceptButtonText" id="@(p)_Accept" class="form-control" maxlength="100" value="@tr.AcceptButtonText">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="@(p)_Reject" class="form-label">@T["Reject Button Text"]</label>
+                                                    <input name="@(p).RejectButtonText" id="@(p)_Reject" class="form-control" maxlength="100" value="@tr.RejectButtonText">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="@(p)_Settings" class="form-label">@T["Settings Button Text"]</label>
+                                                    <input name="@(p).SettingsButtonText" id="@(p)_Settings" class="form-control" maxlength="100" value="@tr.SettingsButtonText">
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label for="@(p)_Privacy" class="form-label">@T["Privacy policy URL"]</label>
+                                                    <input name="@(p).PrivacyPolicyUrl" id="@(p)_Privacy" class="form-control" value="@tr.PrivacyPolicyUrl" placeholder="@Model.PrivacyPolicyUrl">
+                                                    <small class="form-text text-muted">@T["Link to the privacy policy in this language, e.g. /en/privacy-policy."]</small>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="@(p)_Controller" class="form-label">@T["Controller (website operator)"]</label>
+                                                    <textarea name="@(p).ControllerInfo" id="@(p)_Controller" class="form-control" rows="2" maxlength="500" placeholder="@Model.ControllerInfo">@tr.ControllerInfo</textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        @if ((Model.CookieDeclarations ?? []).Count > 0)
+                                        {
+                                            <label class="form-label mt-2">@T["List of cookies"]</label>
+                                            <div class="table-responsive">
+                                                <table class="table table-sm align-middle">
+                                                    <thead>
+                                                        <tr>
+                                                            <th style="width:14%">@T["Cookie name"]</th>
+                                                            <th style="width:20%">@T["Controller / third party"]</th>
+                                                            <th>@T["Purpose"]</th>
+                                                            <th style="width:16%">@T["Expiry"]</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        @{ var j = 0; }
+                                                        @foreach (var cookie in Model.CookieDeclarations ?? [])
+                                                        {
+                                                            var ct = tr.Cookies?.FirstOrDefault(c => c.Name == cookie.Name) ?? new PV.GoogleConsent2Module.Models.CookieTextTranslation();
+                                                            var cp = $"{p}.Cookies[{j++}]";
+                                                            <tr>
+                                                                <td>
+                                                                    <input type="hidden" name="@(cp).Name" value="@cookie.Name" />
+                                                                    <code>@cookie.Name</code>
+                                                                </td>
+                                                                <td><input name="@(cp).Provider" class="form-control form-control-sm" maxlength="200" value="@ct.Provider" placeholder="@cookie.Provider" aria-label="@T["Controller / third party"]" /></td>
+                                                                <td><textarea name="@(cp).Purpose" class="form-control form-control-sm" rows="2" maxlength="500" placeholder="@cookie.Purpose" aria-label="@T["Purpose"]">@ct.Purpose</textarea></td>
+                                                                <td><input name="@(cp).Expiry" class="form-control form-control-sm" maxlength="100" value="@ct.Expiry" placeholder="@cookie.Expiry" aria-label="@T["Expiry"]" /></td>
+                                                            </tr>
+                                                        }
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                            <small class="form-text text-muted">@T["The grey text shows the value from the main list. An empty field uses it, unless it is an unchanged suggested detail, which is shown in the page language automatically. Cookies added on the Cookie list tab appear here after saving."]</small>
+                                        }
+                                    </div>
+                                </fieldset>
+                            }
+                        </div>
+
+                        @* ===== Platnost a evidence ===== *@
+                        <div class="tab-pane" id="consent-tab-records" role="tabpanel" aria-labelledby="consent-tab-records-button">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5>@T["Consent validity"]</h5>
+                                    <div class="form-group">
+                                        <label for="ConsentValidityMonths" class="form-label">@T["Validity of given consent (months)"]</label>
+                                        <input name="ConsentValidityMonths" id="ConsentValidityMonths" class="form-control" type="number" min="1" max="12" value="@Model.ConsentValidityMonths">
+                                        <small class="form-text text-muted">@T["The Czech DPA (ÚOOÚ) considers 12 months a reasonable validity. After it expires the banner is shown again."]</small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="RejectionValidityMonths" class="form-label">@T["Validity of rejection (months)"]</label>
+                                        <input name="RejectionValidityMonths" id="RejectionValidityMonths" class="form-control" type="number" min="6" max="24" value="@Model.RejectionValidityMonths">
+                                        <small class="form-text text-muted">@T["After the visitor rejects all optional cookies, the banner is not shown again for at least 6 months, unless the consent policy version or the list of services changes, or the visitor deletes cookies."]</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5>@T["Consent records"]</h5>
+                                    <div class="form-group">
+                                        <div class="form-check">
+                                            <input name="RecordConsents" id="RecordConsents" class="form-check-input" type="checkbox" value="true" @(Model.RecordConsents ? "checked" : "")>
+                                            <input name="RecordConsents" type="hidden" value="false">
+                                            <label class="form-check-label" for="RecordConsents">@T["Keep records of consents in the database"]</label>
+                                        </div>
+                                        <small class="form-text text-muted">@T["Each choice is stored with its time, policy version, categories and services, so you can prove when and to what purposes consent was given. Records contain no IP address, only a random consent ID that the visitor sees in the cookie settings."]</small>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="RecordRetentionMonths" class="form-label">@T["Keep records for (months)"]</label>
+                                        <input name="RecordRetentionMonths" id="RecordRetentionMonths" class="form-control" type="number" min="12" max="120" value="@Model.RecordRetentionMonths">
+                                        <small class="form-text text-muted">@T["Older records are deleted automatically every night."]</small>
+                                    </div>
+                                    <a asp-action="Records" class="btn btn-outline-secondary btn-sm"><i class="fas fa-list"></i> @T["Consent records"]</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group mt-4 pt-3 border-top">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> @T["Save Settings"]
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> @T["Cancel"]
+                        </a>
+                        <small class="text-muted ms-2">@T["Saves the settings from all tabs."]</small>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Záložky nastavení: přepínání bez závislosti na Bootstrap JS, zapamatování záložky
+    // (po uložení se vrátí na stejnou) a přepnutí na záložku s neplatným polem při odeslání.
+    (function () {
+        const tabs = document.getElementById('consent-tabs');
+        const form = document.getElementById('consent-settings-form');
+        if (!tabs || !form) {
+            return;
+        }
+
+        const storageKey = 'pv-consent-settings-tab';
+        const buttons = Array.from(tabs.querySelectorAll('[data-consent-tab]'));
+
+        function show(id) {
+            const button = buttons.find(b => b.dataset.consentTab === id);
+            if (!button) {
+                return false;
+            }
+            buttons.forEach(b => {
+                const active = b === button;
+                b.classList.toggle('active', active);
+                b.setAttribute('aria-selected', active ? 'true' : 'false');
+                const pane = document.getElementById('consent-tab-' + b.dataset.consentTab);
+                if (pane) {
+                    pane.classList.toggle('active', active);
+                    pane.classList.toggle('show', active);
+                }
+            });
+            try { sessionStorage.setItem(storageKey, id); } catch (e) { /* úložiště nedostupné */ }
+            return true;
+        }
+
+        tabs.addEventListener('click', function (e) {
+            const button = e.target.closest('[data-consent-tab]');
+            if (button) {
+                show(button.dataset.consentTab);
+            }
+        });
+
+        // Šipky vlevo/vpravo mezi záložkami (vzor WAI-ARIA Tabs).
+        tabs.addEventListener('keydown', function (e) {
+            if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') {
+                return;
+            }
+            const index = buttons.indexOf(document.activeElement);
+            if (index < 0) {
+                return;
+            }
+            const next = buttons[(index + (e.key === 'ArrowRight' ? 1 : buttons.length - 1)) % buttons.length];
+            next.focus();
+            show(next.dataset.consentTab);
+            e.preventDefault();
+        });
+
+        // Prohlížeč neumí zaměřit neplatné pole ve skryté záložce, odeslání by tiše selhalo.
+        form.addEventListener('invalid', function (e) {
+            const pane = e.target.closest('.tab-pane');
+            if (pane && !pane.classList.contains('active')) {
+                show(pane.id.replace('consent-tab-', ''));
+            }
+        }, true);
+
+        const fromHash = location.hash.replace('#', '');
+        let initial = null;
+        try { initial = sessionStorage.getItem(storageKey); } catch (e) { /* úložiště nedostupné */ }
+        if (!show(fromHash)) {
+            show(initial || 'general');
+        }
+    })();
+
+    // Editor seznamu cookies: přidání/odebrání řádku a doplnění navržených cookies (jen chybějících).
+    (function () {
+        const body = document.getElementById('consent-cookies');
+        const template = document.getElementById('consent-cookie-template');
+        const suggestionsEl = document.getElementById('consent-cookie-suggestions');
+        if (!body || !template) {
+            return;
+        }
+
+        let counter = 0;
+        function addRow(values) {
+            const key = 'n' + Date.now() + '_' + (counter++);
+            body.insertAdjacentHTML('beforeend', template.innerHTML.split('__key__').join(key));
+            const row = body.lastElementChild;
+            if (values) {
+                ['Name', 'Provider', 'Category', 'Purpose', 'Expiry'].forEach(f => {
+                    const input = row.querySelector('[name$="].' + f + '"]');
+                    const value = values[f.charAt(0).toLowerCase() + f.slice(1)];
+                    if (input && value) {
+                        input.value = value;
+                    }
+                });
+            }
+            return row;
+        }
+
+        document.getElementById('consent-add-cookie').addEventListener('click', function () {
+            addRow().querySelector('.js-cookie-name').focus();
+        });
+
+        document.getElementById('consent-suggest-cookies').addEventListener('click', function () {
+            const suggestions = suggestionsEl ? JSON.parse(suggestionsEl.textContent || '[]') : [];
+            const existing = new Set(Array.from(body.querySelectorAll('.js-cookie-name')).map(i => i.value.trim()));
+            suggestions.filter(s => !existing.has(s.name)).forEach(s => addRow(s));
+        });
+
+        body.addEventListener('click', function (e) {
+            if (e.target.closest('.js-remove-cookie')) {
+                e.target.closest('.consent-cookie-row').remove();
+            }
+        });
+    })();
+
+    // Editor služeb třetích stran: přidání/odebrání řádku a zobrazení polí podle typu.
+    (function () {
+        const container = document.getElementById('consent-services');
+        const template = document.getElementById('consent-service-template');
+        const addButton = document.getElementById('consent-add-service');
+        if (!container || !template || !addButton) {
+            return;
+        }
+
+        function updateRow(row) {
+            const type = row.querySelector('.js-service-type').value;
+            const isCustom = type === 'custom';
+            row.querySelector('.js-service-code').style.display = isCustom ? '' : 'none';
+            row.querySelector('.js-service-provider-id').style.display = isCustom ? 'none' : '';
+            // Předvolby mají pevnou kategorii (Clarity = analytika, Sklik = reklama), nastaví ji server.
+            row.querySelector('.js-service-category').style.display = isCustom ? '' : 'none';
+        }
+
+        container.querySelectorAll('.consent-service-row').forEach(updateRow);
+
+        addButton.addEventListener('click', function () {
+            const key = 'n' + Date.now();
+            const html = template.innerHTML.split('__key__').join(key);
+            container.insertAdjacentHTML('beforeend', html);
+            updateRow(container.lastElementChild);
+        });
+
+        container.addEventListener('change', function (e) {
+            if (e.target.classList.contains('js-service-type')) {
+                updateRow(e.target.closest('.consent-service-row'));
+            }
+        });
+
+        container.addEventListener('click', function (e) {
+            if (e.target.closest('.js-remove-service')) {
+                e.target.closest('.consent-service-row').remove();
+            }
+        });
+    })();
+</script>

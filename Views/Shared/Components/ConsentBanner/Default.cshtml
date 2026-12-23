@@ -1,0 +1,209 @@
+﻿@model PV.GoogleConsent2Module.Models.ConsentBannerViewModel
+@{
+    var settings = Model.Settings;
+}
+@functions {
+    // Návštěvník musí vědět, kterým službám souhlas v dané kategorii dává.
+    private Microsoft.AspNetCore.Html.IHtmlContent ServicesLine(IReadOnlyList<string> services)
+    {
+        if (services.Count == 0)
+        {
+            return Microsoft.AspNetCore.Html.HtmlString.Empty;
+        }
+
+        var builder = new Microsoft.AspNetCore.Html.HtmlContentBuilder();
+        builder.AppendHtml("<p class=\"consent-services\"><strong>");
+        builder.Append(Model.ServicesLabel);
+        builder.AppendHtml("</strong> ");
+        builder.Append(string.Join(", ", services));
+        builder.AppendHtml("</p>");
+        return builder;
+    }
+
+    // Seznam cookies kategorie (název, správce/třetí strana, účel, expirace) – informační povinnost.
+    private Microsoft.AspNetCore.Html.IHtmlContent CookieTable(string category)
+    {
+        var cookies = Model.CookiesFor(category);
+        if (cookies.Count == 0)
+        {
+            return Microsoft.AspNetCore.Html.HtmlString.Empty;
+        }
+
+        var builder = new Microsoft.AspNetCore.Html.HtmlContentBuilder();
+        builder.AppendHtml("<details class=\"consent-cookies\"><summary>");
+        builder.Append($"{Model.Text("Cookies used")} ({cookies.Count})");
+        builder.AppendHtml("</summary><div class=\"consent-cookies-scroll\"><table><thead><tr><th scope=\"col\">");
+        builder.Append(Model.Text("Cookie"));
+        builder.AppendHtml("</th><th scope=\"col\">");
+        builder.Append(Model.Text("Set by"));
+        builder.AppendHtml("</th><th scope=\"col\">");
+        builder.Append(Model.Text("Purpose"));
+        builder.AppendHtml("</th><th scope=\"col\">");
+        builder.Append(Model.Text("Expiry"));
+        builder.AppendHtml("</th></tr></thead><tbody>");
+        foreach (var c in cookies)
+        {
+            builder.AppendHtml("<tr><td><code>");
+            builder.Append(c.Name);
+            builder.AppendHtml("</code></td><td>");
+            builder.Append(c.Provider);
+            builder.AppendHtml("</td><td>");
+            builder.Append(c.Purpose);
+            builder.AppendHtml("</td><td>");
+            builder.Append(c.Expiry);
+            builder.AppendHtml("</td></tr>");
+        }
+        builder.AppendHtml("</tbody></table></div></details>");
+        return builder;
+    }
+}
+@* Ovládání: wwwroot/js/consent-manager.js (atributy data-consent-action), styly: wwwroot/css/consent-banner.css *@
+
+@if (settings.EnableConsentMode)
+{
+    <!-- 1. Hlavní banner -->
+    <div id="consent-banner" class="consent-banner consent-banner-@settings.BannerPosition" style="display: none;"
+         role="region" aria-label="@Model.ModalTitle">
+        <div class="consent-content">
+            <div class="consent-text">
+                <p>
+                    @Html.Raw(Model.BannerText)
+                    @if (!string.IsNullOrEmpty(Model.PrivacyPolicyUrl))
+                    {
+                        <a class="consent-policy-link" href="@Model.PrivacyPolicyUrl">@Model.PrivacyPolicyLinkText</a>
+                    }
+                </p>
+            </div>
+            <div class="consent-actions">
+                <button type="button" class="consent-btn consent-btn-accept" data-consent-action="accept-all">
+                    @Model.AcceptButtonText
+                </button>
+                <button type="button" class="consent-btn consent-btn-reject" data-consent-action="reject-all">
+                    @Model.RejectButtonText
+                </button>
+                @if (settings.ShowDetailsModal)
+                {
+                    <button type="button" class="consent-btn consent-btn-settings" data-consent-action="open-settings">
+                        @Model.SettingsButtonText
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Modální okno -->
+    @if (settings.ShowDetailsModal)
+    {
+        <div id="consent-modal" class="consent-modal" style="display: none;"
+             role="dialog" aria-modal="true" aria-labelledby="consent-modal-title">
+            <div class="consent-modal-content">
+                <div class="consent-modal-header">
+                    <h3 id="consent-modal-title">@Model.ModalTitle</h3>
+                    <button type="button" class="close" aria-label="@Model.CancelButtonText" data-consent-action="close-settings">&times;</button>
+                </div>
+                <div class="consent-modal-body">
+                    @if (!string.IsNullOrWhiteSpace(Model.ControllerInfo))
+                    {
+                        <p class="consent-controller"><strong>@Model.Text("Controller:")</strong> @Model.ControllerInfo</p>
+                    }
+                    <p class="consent-withdraw-info">@Model.Text("You can change or withdraw your consent at any time via the \"Cookie settings\" link at the bottom of the page. Withdrawal is as easy as giving consent.")</p>
+
+                    <div class="consent-category">
+                        <h4>@Model.EssentialCookiesTitle</h4>
+                        <p>@Model.EssentialCookiesDescription</p>
+                        @CookieTable("essential")
+                        <div class="consent-toggle">
+                            <input type="checkbox" id="functionality-storage" checked disabled>
+                            <label for="functionality-storage">@Model.FunctionalityLabel</label>
+                        </div>
+                        <div class="consent-toggle">
+                            <input type="checkbox" id="security-storage" checked disabled>
+                            <label for="security-storage">@Model.SecurityLabel</label>
+                        </div>
+                    </div>
+
+                    <div class="consent-category">
+                        <h4>@Model.AnalyticsCookiesTitle</h4>
+                        <p>@Model.AnalyticsCookiesDescription</p>
+                        @ServicesLine(Model.ServicesFor("analytics"))
+                        @CookieTable("analytics")
+                        <div class="consent-toggle">
+                            <input type="checkbox" id="analytics-storage">
+                            <label for="analytics-storage">@Model.AnalyticsLabel</label>
+                        </div>
+                    </div>
+
+                    <div class="consent-category">
+                        <h4>@Model.AdvertisingCookiesTitle</h4>
+                        <p>@Model.AdvertisingCookiesDescription</p>
+                        @ServicesLine(Model.ServicesFor("advertising"))
+                        @CookieTable("advertising")
+                        <div class="consent-toggle">
+                            <input type="checkbox" id="ad-storage">
+                            <label for="ad-storage">@Model.AdStorageLabel</label>
+                        </div>
+                        <div class="consent-toggle">
+                            <input type="checkbox" id="ad-user-data">
+                            <label for="ad-user-data">@Model.AdUserDataLabel</label>
+                        </div>
+                        <div class="consent-toggle">
+                            <input type="checkbox" id="ad-personalization">
+                            <label for="ad-personalization">@Model.AdPersonalizationLabel</label>
+                        </div>
+                    </div>
+
+                    <div class="consent-category">
+                        <h4>@Model.PersonalizationCookiesTitle</h4>
+                        <p>@Model.PersonalizationCookiesDescription</p>
+                        @ServicesLine(Model.ServicesFor("personalization"))
+                        @CookieTable("personalization")
+                        <div class="consent-toggle">
+                            <input type="checkbox" id="personalization-storage">
+                            <label for="personalization-storage">@Model.PersonalizationLabel</label>
+                        </div>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.PrivacyPolicyUrl))
+                    {
+                        <p class="consent-policy">
+                            <a class="consent-policy-link" href="@Model.PrivacyPolicyUrl">@Model.PrivacyPolicyLinkText</a>
+                        </p>
+                    }
+
+                    @* Vyplní consent-manager.js, pokud má návštěvník platnou volbu. *@
+                    <p class="consent-status" id="consent-status" hidden>
+                        @Model.Text("Your consent ID:") <code data-consent-field="id"></code><br>
+                        @Model.Text("Choice made on:") <span data-consent-field="timestamp"></span>,
+                        @Model.Text("valid until:") <span data-consent-field="expires"></span>
+                    </p>
+                </div>
+                <div class="consent-modal-footer">
+                    <button type="button" class="consent-btn consent-btn-reject" data-consent-action="reject-all">
+                        @Model.RejectButtonText
+                    </button>
+                    <button type="button" class="consent-btn consent-btn-settings" data-consent-action="save-settings">
+                        @Model.SaveSettingsButtonText
+                    </button>
+                    <button type="button" class="consent-btn consent-btn-accept" data-consent-action="accept-all">
+                        @Model.AcceptButtonText
+                    </button>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- 3. Plovoucí tlačítko pro opětovné vyvolání nastavení -->
+    @if (settings.ShowFloatingButton)
+    {
+        <button type="button" class="consent-floating-btn consent-floating-@settings.FloatingButtonPosition"
+                data-consent-action="open-settings" aria-label="@Model.ModalTitle" title="@Model.ModalTitle">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M21 12.5A9 9 0 1 1 11.5 3a3 3 0 0 0 3.5 3.5 3 3 0 0 0 3.5 3.5 3 3 0 0 0 2.5 2.5z"></path>
+                <circle cx="8.5" cy="10.5" r="1" fill="currentColor"></circle>
+                <circle cx="9" cy="15.5" r="1" fill="currentColor"></circle>
+                <circle cx="14" cy="14.5" r="1" fill="currentColor"></circle>
+            </svg>
+        </button>
+    }
+}
