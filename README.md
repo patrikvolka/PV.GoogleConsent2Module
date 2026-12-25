@@ -30,7 +30,7 @@ Then continue with step 3 below. To use the source code instead:
    ```
 
 3. Copy `Localization/cs/PV.GoogleConsent2Module.cs.po` to `Localization/cs/` of the host application (chapter 12).
-4. Run the website and enable **Google Consent Mode v2** (Analytics category) in **Configuration → Features**.
+4. Run the website and enable **Google Consent Mode v2** (Analytics category) in **Tools → Features**.
 5. Continue with the setup described in [GUIDE.md](GUIDE.md).
 
 ## 1. Feature and dependencies
@@ -228,7 +228,7 @@ value than a real click.
 ### Cleanup
 
 `ConsentRecordCleanupBackgroundTask` (schedule `30 3 * * *`) deletes records older than `RecordRetentionMonths`.
-The schedule can be changed in **Configuration → Tasks**.
+The schedule can be changed in **Tools → Background Tasks**.
 
 ### Administration
 

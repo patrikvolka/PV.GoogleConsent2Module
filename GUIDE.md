@@ -16,7 +16,7 @@ Technical details for developers are in [README.md](README.md). The Czech versio
 You will need:
 
 - access to the admin with the **Administrator** role (or with the permission from chapter 9),
-- the **Google Consent Mode v2** module enabled in **Configuration → Features**,
+- the **Google Consent Mode v2** module enabled in **Tools → Features**,
 - a Google tag ID (`G-…`, `AW-…` or `GTM-…`) if you use Google tools,
 - to know which tools the website uses and who operates it (the personal data controller).
 
@@ -46,11 +46,11 @@ The **General** tab. At the top there is a coloured box with the status: which G
 | Field | What to enter |
 | --- | --- |
 | **Enabled Consent Mode** / **Activate Google Consent Mode v2** | Tick it. Without it, the banner is not shown on the website. |
-| **Google Tag ID** | The ID from Google Analytics (`G-…`), Google Ads (`AW-…`) or Tag Manager (`GTM-…`). If you have Google Tag Manager or Google Analytics set up in **Settings → Google**, the module takes the ID over automatically and the field can stay empty. |
+| **Google Tag ID** | The ID from Google Analytics (`G-…`), Google Ads (`AW-…`) or Tag Manager (`GTM-…`). If you have Google Tag Manager or Google Analytics set up in **Settings → Integrations**, the module takes the ID over automatically and the field can stay empty. |
 | **Update timeout (ms)** | Leave the default 500. |
 | **Consent policy version** | Change it (e.g. from `1.0` to `1.1`) when you substantially change the policy or the purposes of processing. All visitors will then see the banner again. |
 
-> If you use Google Tag Manager or Google Analytics from **Settings → Google**, you do not need to disable anything there. While Consent Mode is enabled, the module blocks their own insertion into the website and loads them itself only after the visitor consents. If you enter a different ID in the **Google Tag ID** field, the Tag Manager container is not loaded at all. The admin warns you about this with a yellow box.
+> If you use Google Tag Manager or Google Analytics from **Settings → Integrations**, you do not need to disable anything there. While Consent Mode is enabled, the module blocks their own insertion into the website and loads them itself only after the visitor consents. If you enter a different ID in the **Google Tag ID** field, the Tag Manager container is not loaded at all. The admin warns you about this with a yellow box.
 
 ## 4. Consent validity and records
 
@@ -127,7 +127,7 @@ After adding a service, do not forget to add its cookies to the list (chapter 5)
 
 At the bottom of the **Services and scripts** tab. You have two options:
 
-- **Pixel from OrchardCore** (the Meta Pixel feature in **Configuration → Features**): tick **Control OrchardCore tracking features by advertising consent**. The pixel then loads only with advertising consent. If the Meta Pixel feature is enabled and this option is not, the admin shows a red warning – the pixel would load without consent.
+- **Pixel from OrchardCore** (the Meta Pixel feature in **Tools → Features**): tick **Control OrchardCore tracking features by advertising consent**. The pixel then loads only with advertising consent. If the Meta Pixel feature is enabled and this option is not, the admin shows a red warning – the pixel would load without consent.
 - **Pixel via Google Tag Manager**: leave the Meta Pixel feature disabled and in GTM set the `ad_storage` consent requirement on the pixel tag.
 
 ## 7. Banner appearance
@@ -200,7 +200,7 @@ An export without filters contains all records (at most 100,000 rows). The **Fro
 
 ## 9. Who can manage the module
 
-The **Administrator** role has access automatically. You grant it to another role in **Security → Roles** with the **Manage Google Consent Mode Settings** permission. The permission allows both the settings and the consent records.
+The **Administrator** role has access automatically. You grant it to another role in **Access Control → Roles** with the **Manage Google Consent Mode Settings** permission. The permission allows both the settings and the consent records.
 
 > The permission is security sensitive: whoever has it can insert their own JavaScript into the website (custom services). Grant it only to trusted people.
 
@@ -211,7 +211,7 @@ The **Administrator** role has access automatically. You grant it to another rol
 | The banner is not shown on the website | Check **Enabled Consent Mode**. If you have already made a choice, the banner is shown only after it expires – try a private browser window. In the page preview (Live Preview), the banner is intentionally not shown. |
 | The banner keeps showing again and again | The visitor's browser deletes cookies on close, or blocks cookies entirely. Try another browser or a normal (not private) window. |
 | After changing the settings, the banner was shown to everyone again | You changed the policy version or the list of services. This is correct – visitors must consent to the new services. |
-| The "Cookie settings" link opens nothing | The module is disabled in **Configuration → Features**, or **Enabled Consent Mode** is turned off. |
+| The "Cookie settings" link opens nothing | The module is disabled in **Tools → Features**, or **Enabled Consent Mode** is turned off. |
 | Google Analytics does not collect data | Data comes only from visitors who consented to analytics. Check the **Google Tag ID**. |
 | There are no records in the consent records | Check **Keep records of consents in the database**. Records are created only from the time this version of the module was enabled. |
 | Yellow warning "Cookies of enabled services are missing from the list" | Click **Add suggested cookies**, fill in the empty fields and save. |

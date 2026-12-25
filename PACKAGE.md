@@ -21,7 +21,7 @@ The module adds a consent banner and cookie settings to every front-end page and
    dotnet add package PatrikVolka.OrchardCore.GoogleConsent2
    ```
 
-2. Run the website and enable **Google Consent Mode v2** in **Configuration → Features**.
+2. Run the website and enable **Google Consent Mode v2** in **Tools → Features**.
 3. Open **Settings → Integrations → Google Consent Mode v2** and enter your Google Tag ID.
 
 The theme layout must render the `HeadScript`, `Stylesheet` and `FootScript` resources and the Content zone. The banner is inserted automatically.

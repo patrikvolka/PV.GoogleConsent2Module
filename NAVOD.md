@@ -16,7 +16,7 @@ Technické podrobnosti pro vývojáře jsou v [README.cs.md](README.cs.md). Angl
 Budete potřebovat:
 
 - přístup do administrace s rolí **Administrator** (nebo s oprávněním z kapitoly 9),
-- zapnutý modul **Google Consent Mode v2** v **Konfigurace → Funkce** (Features),
+- zapnutý modul **Google Consent Mode v2** v **Nástroje → Funkce** (Features),
 - ID Google tagu (`G-…`, `AW-…` nebo `GTM-…`), pokud používáte nástroje Googlu,
 - znalost, jaké nástroje web používá a kdo je provozovatel (správce osobních údajů).
 
@@ -46,11 +46,11 @@ Záložka **Obecné**. Nahoře je barevný rámeček se stavem: jaké Google ID 
 | Pole | Co zadat |
 | --- | --- |
 | **Povolit Consent Mode** / **Aktivovat Google Consent Mode v2** | Zaškrtněte. Bez toho se lišta na webu nezobrazí. |
-| **Google Tag ID** | ID z Google Analytics (`G-…`), Google Ads (`AW-…`) nebo Tag Manageru (`GTM-…`). Pokud máte nastavený Google Tag Manager nebo Google Analytics v **Nastavení → Google**, modul ID převezme sám a pole může zůstat prázdné. |
+| **Google Tag ID** | ID z Google Analytics (`G-…`), Google Ads (`AW-…`) nebo Tag Manageru (`GTM-…`). Pokud máte nastavený Google Tag Manager nebo Google Analytics v **Nastavení → Integrace**, modul ID převezme sám a pole může zůstat prázdné. |
 | **Časový limit aktualizace (ms)** | Nechte výchozí 500. |
 | **Verze zásad souhlasu** | Změňte (např. z `1.0` na `1.1`), když podstatně změníte zásady nebo účely zpracování. Všem návštěvníkům se pak lišta zobrazí znovu. |
 
-> Používáte-li Google Tag Manager nebo Google Analytics z **Nastavení → Google**, nemusíte tam nic vypínat. Dokud je Consent Mode zapnutý, modul jejich vlastní vkládání na web zablokuje a načte je sám, až když návštěvník souhlasí. Když do pole **Google Tag ID** zadáte jiné ID, kontejner z Tag Manageru se nenačte vůbec. Administrace na to upozorní žlutým rámečkem.
+> Používáte-li Google Tag Manager nebo Google Analytics z **Nastavení → Integrace**, nemusíte tam nic vypínat. Dokud je Consent Mode zapnutý, modul jejich vlastní vkládání na web zablokuje a načte je sám, až když návštěvník souhlasí. Když do pole **Google Tag ID** zadáte jiné ID, kontejner z Tag Manageru se nenačte vůbec. Administrace na to upozorní žlutým rámečkem.
 
 ## 4. Platnost souhlasu a evidence
 
@@ -127,7 +127,7 @@ Po přidání služby nezapomeňte doplnit její cookies do seznamu (kapitola 5)
 
 Ve spodní části záložky **Služby a skripty**. Máte dvě možnosti:
 
-- **Pixel z OrchardCore** (funkce Meta Pixel v **Konfigurace → Funkce**): zaškrtněte **Řídit sledovací funkce OrchardCore reklamním souhlasem**. Pixel se pak načte jen s reklamním souhlasem. Pokud je funkce Meta Pixel zapnutá a tato volba ne, administrace ukáže červené varování – pixel by se načítal bez souhlasu.
+- **Pixel z OrchardCore** (funkce Meta Pixel v **Nástroje → Funkce**): zaškrtněte **Řídit sledovací funkce OrchardCore reklamním souhlasem**. Pixel se pak načte jen s reklamním souhlasem. Pokud je funkce Meta Pixel zapnutá a tato volba ne, administrace ukáže červené varování – pixel by se načítal bez souhlasu.
 - **Pixel přes Google Tag Manager**: funkci Meta Pixel nechte vypnutou a v GTM nastavte u tagu pixelu požadavek na souhlas `ad_storage`.
 
 ## 7. Vzhled lišty
@@ -200,7 +200,7 @@ Export bez vyplněných filtrů obsahuje všechny záznamy (nejvýš 100 000 ř�
 
 ## 9. Kdo smí modul spravovat
 
-Role **Administrator** má přístup automaticky. Jiné roli ho přidělíte v **Zabezpečení → Role** oprávněním **Manage Google Consent Mode Settings**. Oprávnění povoluje nastavení i evidenci souhlasů.
+Role **Administrator** má přístup automaticky. Jiné roli ho přidělíte v **Řízení přístupu → Role** oprávněním **Manage Google Consent Mode Settings**. Oprávnění povoluje nastavení i evidenci souhlasů.
 
 > Oprávnění je bezpečnostně citlivé: kdo ho má, může do webu vložit vlastní JavaScript (vlastní služby). Přidělujte ho jen důvěryhodným lidem.
 
@@ -211,7 +211,7 @@ Role **Administrator** má přístup automaticky. Jiné roli ho přidělíte v *
 | Lišta se na webu nezobrazuje | Zkontrolujte **Povolit Consent Mode**. Pokud jste si volbu už udělali, lišta se zobrazí až po vypršení – zkuste anonymní okno prohlížeče. V náhledu stránky (Live Preview) se lišta záměrně nezobrazuje. |
 | Lišta se zobrazuje pořád znovu | Prohlížeč návštěvníka maže cookies při zavření, nebo cookies úplně blokuje. Vyzkoušejte jiný prohlížeč nebo běžné (ne anonymní) okno. |
 | Po změně nastavení se lišta všem zobrazila znovu | Změnili jste verzi zásad nebo seznam služeb. Je to správně – návštěvníci musí souhlasit s novými službami. |
-| Odkaz „Nastavení cookies“ nic neotevře | Modul je vypnutý v **Konfigurace → Funkce** nebo je vypnuté **Povolit Consent Mode**. |
+| Odkaz „Nastavení cookies“ nic neotevře | Modul je vypnutý v **Nástroje → Funkce** nebo je vypnuté **Povolit Consent Mode**. |
 | Google Analytics nesbírá data | Data přicházejí jen od návštěvníků, kteří souhlasili s analytikou. Ověřte **Google Tag ID**. |
 | V evidenci nejsou žádné záznamy | Zkontrolujte **Evidovat souhlasy v databázi**. Záznamy vznikají až od zapnutí této verze modulu. |
 | Žluté upozornění „V seznamu chybí cookies zapnutých služeb“ | Klikněte na **Doplnit navržené cookies**, doplňte prázdná pole a uložte. |

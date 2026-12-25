@@ -29,7 +29,7 @@ Pak pokračujte krokem 3 níže. Pokud chcete místo balíčku použít zdrojov�
    ```
 
 3. Zkopírujte `Localization/cs/PV.GoogleConsent2Module.cs.po` do `Localization/cs/` hostitelské aplikace (kap. 12).
-4. Spusťte web a v **Konfigurace → Funkce** zapněte **Google Consent Mode v2** (kategorie Analytics).
+4. Spusťte web a v **Nástroje → Funkce** zapněte **Google Consent Mode v2** (kategorie Analytics).
 5. Pokračujte nastavením podle [NAVOD.md](NAVOD.md).
 
 ## 1. Feature a závislosti
@@ -227,7 +227,7 @@ hodnotu než skutečný klik.
 ### Úklid
 
 `ConsentRecordCleanupBackgroundTask` (rozvrh `30 3 * * *`) maže záznamy starší než `RecordRetentionMonths`.
-Rozvrh lze změnit v **Konfigurace → Úlohy na pozadí**.
+Rozvrh lze změnit v **Nástroje → Úlohy na pozadí**.
 
 ### Administrace
 
