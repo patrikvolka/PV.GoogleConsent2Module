@@ -1,4 +1,4 @@
-# PV.GoogleConsent2Module
+# Google Consent Mode v2 for Orchard Core
 
 Cookie consent and Google Consent Mode v2 for [Orchard Core](https://orchardcore.net/) 3.0.1 (.NET 10).
 
@@ -18,7 +18,7 @@ The module adds a consent banner and cookie settings to every front-end page and
 1. Add the package to your Orchard Core web project:
 
    ```shell
-   dotnet add package PV.GoogleConsent2Module
+   dotnet add package PatrikVolka.OrchardCore.GoogleConsent2
    ```
 
 2. Run the website and enable **Google Consent Mode v2** in **Configuration → Features**.
@@ -34,6 +34,6 @@ For the Czech translation, copy [PV.GoogleConsent2Module.cs.po](https://github.c
 - Developer documentation: [English](https://github.com/patrikvolka/PV.GoogleConsent2Module/blob/main/README.md), [Czech](https://github.com/patrikvolka/PV.GoogleConsent2Module/blob/main/README.cs.md)
 - [Report an issue](https://github.com/patrikvolka/PV.GoogleConsent2Module/issues)
 
-The first three numbers of the package version match the Orchard Core version. The fourth is the package revision.
+The module ID in Orchard Core is `PV.GoogleConsent2Module`. The first three numbers of the package version match the Orchard Core version. The fourth is the package revision.
 
 License: MIT
