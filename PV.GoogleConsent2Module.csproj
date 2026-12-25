@@ -21,13 +21,21 @@
 		<!-- Metadata pro GitHub / NuGet -->
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PackageTags>orchardcore;orchard-core;cms;cookie-consent;consent-mode;gdpr;module</PackageTags>
+		<!-- Anglický popis pro nuget.org (jinak by se použil Description) -->
+		<PackageDescription>Cookie consent banner and Google Consent Mode v2 for Orchard Core. Runs Google Analytics, Google Ads, Tag Manager, Meta Pixel, Microsoft Clarity and other scripts only after the visitor consents, and keeps consent records.</PackageDescription>
+		<PackageReadmeFile>PACKAGE.md</PackageReadmeFile>
+		<PackageProjectUrl>https://github.com/patrikvolka/PV.GoogleConsent2Module</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/patrikvolka/PV.GoogleConsent2Module</RepositoryUrl>
+		<RepositoryType>git</RepositoryType>
 	</PropertyGroup>
 
 	<ItemGroup>
 		<!-- Soubory repozitáře – nepatří mezi assety modulu
 		     (OrchardCore.Module.Targets bere jako asset každý EmbeddedResource **\*) -->
 		<EmbeddedResource Remove="*.md;LICENSE;.gitignore;.gitattributes;Localization\.placeholder" />
-		<None Include="*.md;LICENSE" />
+		<None Include="*.md;LICENSE" Exclude="PACKAGE.md" />
+		<!-- README zobrazené na nuget.org -->
+		<None Include="PACKAGE.md" Pack="true" PackagePath="\" />
 	</ItemGroup>
 
 	<ItemGroup>

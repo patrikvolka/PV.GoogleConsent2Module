@@ -14,6 +14,14 @@ The administrator guide is in [GUIDE.md](GUIDE.md) (Czech version in [NAVOD.md](
 
 ## Installation
 
+From NuGet:
+
+```shell
+dotnet add package PV.GoogleConsent2Module
+```
+
+Then continue with step 3 below. To use the source code instead:
+
 1. Clone or copy the repository into your OrchardCore solution, e.g. next to the web project.
 2. Add the project to the solution and reference it from the web (host) project:
 
@@ -352,6 +360,24 @@ dotnet build PV.GoogleConsent2Module.csproj
 ```
 
 The module runs in the OrchardCore host application that references it.
+
+### Publishing to nuget.org
+
+Pushing a tag `v<version>` runs `.github/workflows/publish.yml`, which packs the module and uploads it to nuget.org:
+
+```shell
+git tag v3.0.1.1
+git push origin v3.0.1.1
+```
+
+- The tag must match `<Version>` in the csproj, optionally with a fourth number for the package revision. Only the
+  package version uses that number; the csproj, manifest and resources keep the OrchardCore version.
+- A published version cannot be overwritten. Use a higher fourth number for every further release.
+- Sign-in uses nuget.org Trusted Publishing (workflow file `publish.yml`) and the repository secret `NUGET_USER`
+  with the nuget.org profile name.
+- `PACKAGE.md` is the readme shown on nuget.org. Its links must be absolute.
+
+### Manual verification
 
 There are no test projects; changes are verified manually:
 

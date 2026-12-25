@@ -13,6 +13,14 @@ Uživatelský návod pro administrátora je v [NAVOD.md](NAVOD.md) (anglicky v [
 
 ## Instalace
 
+Z NuGetu:
+
+```shell
+dotnet add package PV.GoogleConsent2Module
+```
+
+Pak pokračujte krokem 3 níže. Pokud chcete místo balíčku použít zdrojový kód:
+
 1. Naklonujte nebo zkopírujte repozitář do řešení OrchardCore, např. vedle webového projektu.
 2. Přidejte projekt do řešení a odkažte na něj z webového (hostitelského) projektu:
 
@@ -351,6 +359,24 @@ dotnet build PV.GoogleConsent2Module.csproj
 ```
 
 Modul se spouští v hostitelské aplikaci OrchardCore, která na něj odkazuje.
+
+### Vydání na nuget.org
+
+Pushnutí tagu `v<verze>` spustí `.github/workflows/publish.yml`, který modul zabalí a nahraje na nuget.org:
+
+```shell
+git tag v3.0.1.1
+git push origin v3.0.1.1
+```
+
+- Tag musí odpovídat `<Version>` v csproj, volitelně se čtvrtým číslem pro revizi balíčku. To se použije jen
+  pro verzi balíčku; csproj, manifest a prostředky zůstávají na verzi OrchardCore.
+- Vydanou verzi nelze přepsat. Pro každé další vydání použijte vyšší čtvrté číslo.
+- Přihlášení zajišťuje Trusted Publishing na nuget.org (soubor workflow `publish.yml`) a secret repozitáře
+  `NUGET_USER` se jménem profilu na nuget.org.
+- `PACKAGE.md` je README zobrazené na nuget.org. Odkazy v něm musí být absolutní.
+
+### Ruční ověření
 
 Testovací projekty nejsou, změny se ověřují ručně:
 
