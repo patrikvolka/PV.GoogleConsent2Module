@@ -2,6 +2,14 @@
 
 **English** · [Čeština](README.cs.md)
 
+[![NuGet version](https://img.shields.io/nuget/v/PatrikVolka.OrchardCore.GoogleConsent2?label=NuGet)](https://www.nuget.org/packages/PatrikVolka.OrchardCore.GoogleConsent2)
+[![NuGet downloads](https://img.shields.io/nuget/dt/PatrikVolka.OrchardCore.GoogleConsent2?label=NuGet%20downloads)](https://www.nuget.org/packages/PatrikVolka.OrchardCore.GoogleConsent2)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+**NuGet package:** [`PatrikVolka.OrchardCore.GoogleConsent2`](https://www.nuget.org/packages/PatrikVolka.OrchardCore.GoogleConsent2) · **Module page:** [patrik-volka.cz](https://patrik-volka.cz/en/portfolio/google-consent-mode-v2-module)
+
+`PV.GoogleConsent2Module` and `PatrikVolka.OrchardCore.GoogleConsent2` are the same module: the first is the project name and the Orchard Core feature ID, the second is the package ID on nuget.org, where the `PV.` prefix is reserved. The module is free under the MIT license and needs no license key.
+
 An OrchardCore 3.0.1 (.NET 10) module for managing cookie consent. It inserts a consent banner and cookie settings
 into every front-end page, sets up Google Consent Mode v2 and runs the scripts of Google, Meta Pixel and third-party
 services (Microsoft Clarity, Seznam Sklik, custom code) only after consent to their category. It enforces consent

@@ -2,6 +2,14 @@
 
 [English](README.md) · **Čeština**
 
+[![Verze na NuGetu](https://img.shields.io/nuget/v/PatrikVolka.OrchardCore.GoogleConsent2?label=NuGet)](https://www.nuget.org/packages/PatrikVolka.OrchardCore.GoogleConsent2)
+[![Stažení z NuGetu](https://img.shields.io/nuget/dt/PatrikVolka.OrchardCore.GoogleConsent2?label=NuGet%20downloads)](https://www.nuget.org/packages/PatrikVolka.OrchardCore.GoogleConsent2)
+[![Licence: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+**Balíček NuGet:** [`PatrikVolka.OrchardCore.GoogleConsent2`](https://www.nuget.org/packages/PatrikVolka.OrchardCore.GoogleConsent2) · **Stránka modulu:** [patrik-volka.cz](https://patrik-volka.cz/portfolio/modul-google-consent-mode-v2)
+
+`PV.GoogleConsent2Module` a `PatrikVolka.OrchardCore.GoogleConsent2` je stejný modul: první je název projektu a ID funkce v Orchard Core, druhý ID balíčku na nuget.org, kde je předpona `PV.` rezervovaná. Modul je zdarma pod licencí MIT a nepotřebuje licenční klíč.
+
 Modul OrchardCore 3.0.1 (.NET 10) pro správu souhlasu s cookies. Na každou front-end stránku vkládá lištu
 a nastavení cookies, nastavuje Google Consent Mode v2 a skripty Googlu, Meta Pixelu a služeb třetích stran
 (Microsoft Clarity, Seznam Sklik, vlastní kód) spouští až po souhlasu s jejich kategorií. Hlídá platnost

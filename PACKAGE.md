@@ -30,10 +30,12 @@ For the Czech translation, copy [PV.GoogleConsent2Module.cs.po](https://github.c
 
 ## Documentation
 
+- Module page: [English](https://patrik-volka.cz/en/portfolio/google-consent-mode-v2-module), [Czech](https://patrik-volka.cz/portfolio/modul-google-consent-mode-v2)
+- Source code: [PV.GoogleConsent2Module on GitHub](https://github.com/patrikvolka/PV.GoogleConsent2Module)
 - Administrator guide: [English](https://github.com/patrikvolka/PV.GoogleConsent2Module/blob/main/GUIDE.md), [Czech](https://github.com/patrikvolka/PV.GoogleConsent2Module/blob/main/NAVOD.md)
 - Developer documentation: [English](https://github.com/patrikvolka/PV.GoogleConsent2Module/blob/main/README.md), [Czech](https://github.com/patrikvolka/PV.GoogleConsent2Module/blob/main/README.cs.md)
 - [Report an issue](https://github.com/patrikvolka/PV.GoogleConsent2Module/issues)
 
 The module ID in Orchard Core is `PV.GoogleConsent2Module`. The first three numbers of the package version match the Orchard Core version. The fourth is the package revision.
 
-License: MIT
+License: MIT. The module is free, including commercial use, and needs no license key.
