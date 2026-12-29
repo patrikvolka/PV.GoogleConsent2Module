@@ -368,25 +368,6 @@ dotnet build PV.GoogleConsent2Module.csproj
 
 Modul se spouští v hostitelské aplikaci OrchardCore, která na něj odkazuje.
 
-### Vydání na nuget.org
-
-Pushnutí tagu `v<verze>` spustí `.github/workflows/publish.yml`, který modul zabalí a nahraje na nuget.org:
-
-```shell
-git tag v3.0.1.1
-git push origin v3.0.1.1
-```
-
-- Tag musí odpovídat `<Version>` v csproj, volitelně se čtvrtým číslem pro revizi balíčku. To se použije jen
-  pro verzi balíčku; csproj, manifest a prostředky zůstávají na verzi OrchardCore.
-- ID balíčku je `PatrikVolka.OrchardCore.GoogleConsent2`, protože předpona `PV.` je na nuget.org rezervovaná. Název
-  sestavení i ID funkce zůstávají `PV.GoogleConsent2Module`. Soubor `build/PatrikVolka.OrchardCore.GoogleConsent2.props` registruje
-  modul v hostitelské aplikaci, bez něj by se modul neobjevil ve Funkcích. Jeho název musí odpovídat ID balíčku.
-- Vydanou verzi nelze přepsat. Pro každé další vydání použijte vyšší čtvrté číslo.
-- Přihlášení zajišťuje Trusted Publishing na nuget.org (soubor workflow `publish.yml`) a secret repozitáře
-  `NUGET_USER` se jménem profilu na nuget.org.
-- `PACKAGE.md` je README zobrazené na nuget.org. Odkazy v něm musí být absolutní.
-
 ### Ruční ověření
 
 Testovací projekty nejsou, změny se ověřují ručně:

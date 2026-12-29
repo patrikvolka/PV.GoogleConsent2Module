@@ -369,25 +369,6 @@ dotnet build PV.GoogleConsent2Module.csproj
 
 The module runs in the OrchardCore host application that references it.
 
-### Publishing to nuget.org
-
-Pushing a tag `v<version>` runs `.github/workflows/publish.yml`, which packs the module and uploads it to nuget.org:
-
-```shell
-git tag v3.0.1.1
-git push origin v3.0.1.1
-```
-
-- The tag must match `<Version>` in the csproj, optionally with a fourth number for the package revision. Only the
-  package version uses that number; the csproj, manifest and resources keep the OrchardCore version.
-- The package ID is `PatrikVolka.OrchardCore.GoogleConsent2`, because the `PV.` prefix is reserved on nuget.org. The assembly and
-  the feature ID stay `PV.GoogleConsent2Module`. `build/PatrikVolka.OrchardCore.GoogleConsent2.props` registers the module in the host
-  application; without it, the module would not appear in Features. Its name must match the package ID.
-- A published version cannot be overwritten. Use a higher fourth number for every further release.
-- Sign-in uses nuget.org Trusted Publishing (workflow file `publish.yml`) and the repository secret `NUGET_USER`
-  with the nuget.org profile name.
-- `PACKAGE.md` is the readme shown on nuget.org. Its links must be absolute.
-
 ### Manual verification
 
 There are no test projects; changes are verified manually:
