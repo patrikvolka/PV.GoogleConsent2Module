@@ -10,7 +10,7 @@
 
 `PV.GoogleConsent2Module` a `PatrikVolka.OrchardCore.GoogleConsent2` je stejný modul: první je název projektu a ID funkce v Orchard Core, druhý ID balíčku na nuget.org, kde je předpona `PV.` rezervovaná. Modul je zdarma pod licencí MIT a nepotřebuje licenční klíč.
 
-Modul OrchardCore 3.0.1 (.NET 10) pro správu souhlasu s cookies. Na každou front-end stránku vkládá lištu
+Modul OrchardCore 3.0.2 (.NET 10) pro správu souhlasu s cookies. Na každou front-end stránku vkládá lištu
 a nastavení cookies, nastavuje Google Consent Mode v2 a skripty Googlu, Meta Pixelu a služeb třetích stran
 (Microsoft Clarity, Seznam Sklik, vlastní kód) spouští až po souhlasu s jejich kategorií. Hlídá platnost
 souhlasu podle doporučení ÚOOÚ, eviduje volby návštěvníků jako doklad o souhlasu a zobrazuje seznam cookies.
@@ -49,7 +49,7 @@ Pak pokračujte krokem 3 níže. Pokud chcete místo balíčku použít zdrojov�
 | Závislosti v manifestu | `OrchardCore.Settings`, `OrchardCore.Resources` |
 | Volitelně | `OrchardCore.Google` (Tag Manager / Analytics: modul převezme jejich `ContainerID` / `TrackingID` a jejich vlastní vkládání potlačí, viz kap. 4), `OrchardCore.Facebook.Pixel` (řízení přes `ITrackingConsentFeature`) |
 | Licence | MIT, modul je samostatný a nemá jiné závislosti než OrchardCore |
-| NuGet | `OrchardCore.*` 3.0.1: ContentManagement, DisplayManagement, Localization, Module.Targets, Resources, Settings |
+| NuGet | `OrchardCore.*` 3.0.2: ContentManagement, DisplayManagement, Localization, Module.Targets, Resources, Settings |
 
 Verze modulu se drží verze OrchardCore (`<Version>` v csproj, `Version` v `Manifest.cs`, `SetVersion` u resources).
 Po změnách v modulu se nezvedá.
@@ -295,7 +295,7 @@ a `ProvideTrackingConsent` vypnuté.
 - Menu: **Nastavení → Integrace → Google Consent Mode v2** (`AdminMenu`, `LocalNav`). Evidence souhlasů
   (`Admin/Records`) je dostupná tlačítkem ze stránky nastavení.
 - Prostředky: `PV-ConsentManager` (`~/PV.GoogleConsent2Module/js/consent-manager.js`) a `PV-ConsentBanner`
-  (`~/PV.GoogleConsent2Module/css/consent-banner.css`), verze 3.0.1. Soubory nejsou v `bundleconfig.json`.
+  (`~/PV.GoogleConsent2Module/css/consent-banner.css`), verze 3.0.2. Soubory nejsou v `bundleconfig.json`.
 
 ## 11. Napojení na téma
 

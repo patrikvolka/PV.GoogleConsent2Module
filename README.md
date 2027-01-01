@@ -10,7 +10,7 @@
 
 `PV.GoogleConsent2Module` and `PatrikVolka.OrchardCore.GoogleConsent2` are the same module: the first is the project name and the Orchard Core feature ID, the second is the package ID on nuget.org, where the `PV.` prefix is reserved. The module is free under the MIT license and needs no license key.
 
-An OrchardCore 3.0.1 (.NET 10) module for managing cookie consent. It inserts a consent banner and cookie settings
+An OrchardCore 3.0.2 (.NET 10) module for managing cookie consent. It inserts a consent banner and cookie settings
 into every front-end page, sets up Google Consent Mode v2 and runs the scripts of Google, Meta Pixel and third-party
 services (Microsoft Clarity, Seznam Sklik, custom code) only after consent to their category. It enforces consent
 validity following the recommendations of the ÚOOÚ (the Czech Office for Personal Data Protection), keeps a record
@@ -50,7 +50,7 @@ Then continue with step 3 below. To use the source code instead:
 | Dependencies in the manifest | `OrchardCore.Settings`, `OrchardCore.Resources` |
 | Optional | `OrchardCore.Google` (Tag Manager / Analytics: the module takes over their `ContainerID` / `TrackingID` and suppresses their own insertion, see chapter 4), `OrchardCore.Facebook.Pixel` (controlled via `ITrackingConsentFeature`) |
 | License | MIT, the module is standalone and has no dependencies other than OrchardCore |
-| NuGet | `OrchardCore.*` 3.0.1: ContentManagement, DisplayManagement, Localization, Module.Targets, Resources, Settings |
+| NuGet | `OrchardCore.*` 3.0.2: ContentManagement, DisplayManagement, Localization, Module.Targets, Resources, Settings |
 
 The module version follows the OrchardCore version (`<Version>` in the csproj, `Version` in `Manifest.cs`, `SetVersion`
 for resources). It is not bumped after changes in the module.
@@ -296,7 +296,7 @@ and `ProvideTrackingConsent` is disabled.
 - Menu: **Settings → Integrations → Google Consent Mode v2** (`AdminMenu`, `LocalNav`). The consent records
   (`Admin/Records`) are available via a button on the settings page.
 - Resources: `PV-ConsentManager` (`~/PV.GoogleConsent2Module/js/consent-manager.js`) and `PV-ConsentBanner`
-  (`~/PV.GoogleConsent2Module/css/consent-banner.css`), version 3.0.1. The files are not in `bundleconfig.json`.
+  (`~/PV.GoogleConsent2Module/css/consent-banner.css`), version 3.0.2. The files are not in `bundleconfig.json`.
 
 ## 11. Theme integration
 

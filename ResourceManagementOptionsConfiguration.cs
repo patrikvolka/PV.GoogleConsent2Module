@@ -19,11 +19,11 @@ public sealed class ResourceManagementOptionsConfiguration : IConfigureOptions<R
 
         _manifest.DefineScript(ScriptName)
             .SetUrl("~/PV.GoogleConsent2Module/js/consent-manager.js")
-            .SetVersion("3.0.1");
+            .SetVersion("3.0.2");
 
         _manifest.DefineStyle(StyleName)
             .SetUrl("~/PV.GoogleConsent2Module/css/consent-banner.css")
-            .SetVersion("3.0.1");
+            .SetVersion("3.0.2");
     }
 
     public void Configure(ResourceManagementOptions options)

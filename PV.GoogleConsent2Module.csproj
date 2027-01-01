@@ -7,10 +7,10 @@
 		<AddRazorSupportForMvc>true</AddRazorSupportForMvc>
 		<AssemblyName>PV.GoogleConsent2Module</AssemblyName>
 		<Product>PV.GoogleConsent2Module</Product>
-		<Version>3.0.1</Version>
-		<AssemblyVersion>3.0.1.0</AssemblyVersion>
-		<FileVersion>3.0.1.0</FileVersion>
-		<InformationalVersion>3.0.1</InformationalVersion>
+		<Version>3.0.2</Version>
+		<AssemblyVersion>3.0.2.0</AssemblyVersion>
+		<FileVersion>3.0.2.0</FileVersion>
+		<InformationalVersion>3.0.2</InformationalVersion>
 
 		<!-- Volitelně můžete přidat i další metadata -->
 		<Company>Patrik Volka</Company>
@@ -48,12 +48,12 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="OrchardCore.ContentManagement" Version="3.0.1" />
-		<PackageReference Include="OrchardCore.DisplayManagement" Version="3.0.1" />
-		<PackageReference Include="OrchardCore.Localization" Version="3.0.1" />
-		<PackageReference Include="OrchardCore.Module.Targets" Version="3.0.1" />
-		<PackageReference Include="OrchardCore.Resources" Version="3.0.1" />
-		<PackageReference Include="OrchardCore.Settings" Version="3.0.1" />
+		<PackageReference Include="OrchardCore.ContentManagement" Version="3.0.2" />
+		<PackageReference Include="OrchardCore.DisplayManagement" Version="3.0.2" />
+		<PackageReference Include="OrchardCore.Localization" Version="3.0.2" />
+		<PackageReference Include="OrchardCore.Module.Targets" Version="3.0.2" />
+		<PackageReference Include="OrchardCore.Resources" Version="3.0.2" />
+		<PackageReference Include="OrchardCore.Settings" Version="3.0.2" />
 	</ItemGroup>
 
 </Project>

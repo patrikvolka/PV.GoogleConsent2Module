@@ -1,6 +1,6 @@
 # Google Consent Mode v2 for Orchard Core
 
-Cookie consent and Google Consent Mode v2 for [Orchard Core](https://orchardcore.net/) 3.0.1 (.NET 10).
+Cookie consent and Google Consent Mode v2 for [Orchard Core](https://orchardcore.net/) 3.0.2 (.NET 10).
 
 The module adds a consent banner and cookie settings to every front-end page and runs tracking scripts only after the visitor consents to their category.
 
